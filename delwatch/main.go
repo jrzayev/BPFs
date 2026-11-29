@@ -17,7 +17,6 @@ import (
 	"github.com/cilium/ebpf/rlimit"
 )
 
-
 func main() {
 	if err := rlimit.RemoveMemlock(); err != nil {
 		log.Fatalf("Remove memory lock: %v", err)
@@ -32,8 +31,8 @@ func main() {
 	fmt.Println("eBPF objects loaded")
 
 	prm := bpfParm{
-		Enabled: 1,
-		TargetUid: 1000,
+		Enabled:       1,
+		TargetUid:     1000,
 		MatchAllUsers: 0,
 	}
 	key := uint32(0)
@@ -50,13 +49,13 @@ func main() {
 	}
 	defer fn.Close()
 	fmt.Println("Fentry attached to do_unlinkat")
-	
+
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
 
 	for {
 		select {
-			case<-stop:
+		case <-stop:
 			log.Println("\n")
 			log.Println("Shutting down...")
 			return
@@ -64,7 +63,7 @@ func main() {
 			var seenVal uint64 = 0
 			var seenKey uint32 = 0
 			objs.CounterMap.Lookup(&seenKey, &seenVal)
-	
+
 			var matchVal uint64 = 0
 			var matchKey uint32 = 1
 			objs.CounterMap.Lookup(&matchKey, &matchVal)
@@ -73,8 +72,8 @@ func main() {
 			var skippedKey uint32 = 2
 			objs.CounterMap.Lookup(&skippedKey, &skippedVal)
 
-			log.Printf("seen=%d  matched=%d  skipped=%d", 
-			seenVal, matchVal, skippedVal)
+			log.Printf("seen=%d  matched=%d  skipped=%d",
+				seenVal, matchVal, skippedVal)
 
 			time.Sleep(2 * time.Second)
 		}

@@ -36,7 +36,6 @@ func main() {
 	defer kp.Close()
 	fmt.Println("Attached to process creation")
 
-
 	stopper := make(chan os.Signal, 1)
 	signal.Notify(stopper, os.Interrupt, syscall.SIGTERM)
 	var lostKey uint32 = 0
@@ -65,5 +64,5 @@ func main() {
 			time.Sleep(1 * time.Second)
 		}
 	}
-	
+
 }

@@ -20,4 +20,6 @@ find "$TARGET" -name .git -prune -o -type f -name 'bpf_*_bpfel.go' -print \
     rm -f "$f"
 done
 
+gofmt -w -s .
+
 exit 0

@@ -19,7 +19,7 @@ mkdir "$TOOL_NAME"
 for FILE in "$TOOL_NAME/$TOOL_NAME.c" "$TOOL_NAME/gen.go" "$TOOL_NAME/main.go"; do
     cat > "$FILE" <<EOF
 //
-// Crated by Javid Rzayev $DATE
+// Created by Javid Rzayev $DATE
 //
 
 EOF

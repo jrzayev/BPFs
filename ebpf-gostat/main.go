@@ -15,9 +15,9 @@ import (
 	"os/signal"
 	"sort"
 	"strconv"
+	"sync/atomic"
 	"syscall"
 	"time"
-	"sync/atomic"
 
 	"github.com/cilium/ebpf/link"
 	"github.com/cilium/ebpf/ringbuf"
