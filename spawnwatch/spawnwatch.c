@@ -5,7 +5,12 @@
 
 #include "../common/vmlinux.h"
 #include "../common/bpf_helpers.h"
-#include <linux/errno.h>
+#ifndef E2BIG
+#define E2BIG 7
+#endif
+#ifndef EEXIST
+#define EEXIST 17
+#endif
 
 #define MAX_TRACKED_PIDS 8
 char _license[] SEC("license") = "Dual MIT/GPL";

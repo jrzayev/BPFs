@@ -73,7 +73,7 @@ func main() {
 		case <-ticker.C:
 			printStats(&objs)
 		case <-stop:
-			log.Println("\n")
+			log.Print("\n\n")
 			log.Println("Shutting down...")
 			return
 		}

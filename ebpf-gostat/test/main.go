@@ -25,7 +25,7 @@ func chanWaiter(ch chan int) {
 }
 
 func main() {
-	fmt.Println("how are you buddy?...\n")
+	fmt.Print("how are you buddy?...\n\n")
 	go cpuLoop()
 	go sleeper()
 	go chanWaiter(make(chan int))

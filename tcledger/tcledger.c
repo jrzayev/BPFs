@@ -7,7 +7,9 @@
 #include "../common/bpf_endian.h"
 #include "../common/bpf_helpers.h"
 #include "../common/bpf_tracing.h"
-#include <linux/errno.h>
+#ifndef EEXIST
+#define EEXIST 17
+#endif
 
 
 char _license[] SEC("license") = "Dual MIT/GPL";

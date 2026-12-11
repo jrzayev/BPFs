@@ -44,7 +44,7 @@ func main() {
 	for {
 		select {
 		case <-stopper:
-			log.Println("\n")
+			log.Print("\n\n")
 			log.Println("Shutting down...")
 			log.Printf("Done. Total lost observed: %d", lostValue)
 			return

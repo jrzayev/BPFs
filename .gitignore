@@ -1,3 +1,7 @@
 .idea
 CMakeLists.txt
 cmake-build-debug
+*_bpfel.go
+*_bpfeb.go
+*_bpfel.o
+*_bpfeb.o

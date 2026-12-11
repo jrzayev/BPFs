@@ -6,7 +6,9 @@
 #include "../common/vmlinux.h"
 #include "../common/bpf_helpers.h"
 #include "../common/bpf_tracing.h"
-#include <linux/errno.h>
+#ifndef EEXIST
+#define EEXIST 17
+#endif
 
 #define MAX_TRACKED_PIDS 1024
 #define MAX_COMM_LEN 16

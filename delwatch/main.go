@@ -56,7 +56,7 @@ func main() {
 	for {
 		select {
 		case <-stop:
-			log.Println("\n")
+			log.Print("\n\n")
 			log.Println("Shutting down...")
 			return
 		default:
