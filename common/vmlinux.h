@@ -141,427 +141,6 @@ enum {
 };
 
 enum {
-	ATA_MAX_DEVICES = 2,
-	ATA_MAX_PRD = 256,
-	ATA_SECT_SIZE = 512,
-	ATA_MAX_SECTORS_128 = 128,
-	ATA_MAX_SECTORS = 256,
-	ATA_MAX_SECTORS_1024 = 1024,
-	ATA_MAX_SECTORS_LBA48 = 65535,
-	ATA_MAX_SECTORS_TAPE = 65535,
-	ATA_MAX_TRIM_RNUM = 64,
-	ATA_ID_WORDS = 256,
-	ATA_ID_CONFIG = 0,
-	ATA_ID_CYLS = 1,
-	ATA_ID_HEADS = 3,
-	ATA_ID_SECTORS = 6,
-	ATA_ID_SERNO = 10,
-	ATA_ID_BUF_SIZE = 21,
-	ATA_ID_FW_REV = 23,
-	ATA_ID_PROD = 27,
-	ATA_ID_MAX_MULTSECT = 47,
-	ATA_ID_DWORD_IO = 48,
-	ATA_ID_TRUSTED = 48,
-	ATA_ID_CAPABILITY = 49,
-	ATA_ID_OLD_PIO_MODES = 51,
-	ATA_ID_OLD_DMA_MODES = 52,
-	ATA_ID_FIELD_VALID = 53,
-	ATA_ID_CUR_CYLS = 54,
-	ATA_ID_CUR_HEADS = 55,
-	ATA_ID_CUR_SECTORS = 56,
-	ATA_ID_MULTSECT = 59,
-	ATA_ID_LBA_CAPACITY = 60,
-	ATA_ID_SWDMA_MODES = 62,
-	ATA_ID_MWDMA_MODES = 63,
-	ATA_ID_PIO_MODES = 64,
-	ATA_ID_EIDE_DMA_MIN = 65,
-	ATA_ID_EIDE_DMA_TIME = 66,
-	ATA_ID_EIDE_PIO = 67,
-	ATA_ID_EIDE_PIO_IORDY = 68,
-	ATA_ID_ADDITIONAL_SUPP = 69,
-	ATA_ID_QUEUE_DEPTH = 75,
-	ATA_ID_SATA_CAPABILITY = 76,
-	ATA_ID_SATA_CAPABILITY_2 = 77,
-	ATA_ID_FEATURE_SUPP = 78,
-	ATA_ID_MAJOR_VER = 80,
-	ATA_ID_COMMAND_SET_1 = 82,
-	ATA_ID_COMMAND_SET_2 = 83,
-	ATA_ID_CFSSE = 84,
-	ATA_ID_CFS_ENABLE_1 = 85,
-	ATA_ID_CFS_ENABLE_2 = 86,
-	ATA_ID_CSF_DEFAULT = 87,
-	ATA_ID_UDMA_MODES = 88,
-	ATA_ID_HW_CONFIG = 93,
-	ATA_ID_SPG = 98,
-	ATA_ID_LBA_CAPACITY_2 = 100,
-	ATA_ID_SECTOR_SIZE = 106,
-	ATA_ID_WWN = 108,
-	ATA_ID_LOGICAL_SECTOR_SIZE = 117,
-	ATA_ID_COMMAND_SET_3 = 119,
-	ATA_ID_COMMAND_SET_4 = 120,
-	ATA_ID_LAST_LUN = 126,
-	ATA_ID_DLF = 128,
-	ATA_ID_CSFO = 129,
-	ATA_ID_CFA_POWER = 160,
-	ATA_ID_CFA_KEY_MGMT = 162,
-	ATA_ID_CFA_MODES = 163,
-	ATA_ID_DATA_SET_MGMT = 169,
-	ATA_ID_SCT_CMD_XPORT = 206,
-	ATA_ID_ROT_SPEED = 217,
-	ATA_ID_PIO4 = 2,
-	ATA_ID_SERNO_LEN = 20,
-	ATA_ID_FW_REV_LEN = 8,
-	ATA_ID_PROD_LEN = 40,
-	ATA_ID_WWN_LEN = 8,
-	ATA_PCI_CTL_OFS = 2,
-	ATA_PIO0 = 1,
-	ATA_PIO1 = 3,
-	ATA_PIO2 = 7,
-	ATA_PIO3 = 15,
-	ATA_PIO4 = 31,
-	ATA_PIO5 = 63,
-	ATA_PIO6 = 127,
-	ATA_PIO4_ONLY = 16,
-	ATA_SWDMA0 = 1,
-	ATA_SWDMA1 = 3,
-	ATA_SWDMA2 = 7,
-	ATA_SWDMA2_ONLY = 4,
-	ATA_MWDMA0 = 1,
-	ATA_MWDMA1 = 3,
-	ATA_MWDMA2 = 7,
-	ATA_MWDMA3 = 15,
-	ATA_MWDMA4 = 31,
-	ATA_MWDMA12_ONLY = 6,
-	ATA_MWDMA2_ONLY = 4,
-	ATA_UDMA0 = 1,
-	ATA_UDMA1 = 3,
-	ATA_UDMA2 = 7,
-	ATA_UDMA3 = 15,
-	ATA_UDMA4 = 31,
-	ATA_UDMA5 = 63,
-	ATA_UDMA6 = 127,
-	ATA_UDMA7 = 255,
-	ATA_UDMA24_ONLY = 20,
-	ATA_UDMA_MASK_40C = 7,
-	ATA_PRD_SZ = 8,
-	ATA_PRD_TBL_SZ = 2048,
-	ATA_PRD_EOT = -2147483648,
-	ATA_DMA_TABLE_OFS = 4,
-	ATA_DMA_STATUS = 2,
-	ATA_DMA_CMD = 0,
-	ATA_DMA_WR = 8,
-	ATA_DMA_START = 1,
-	ATA_DMA_INTR = 4,
-	ATA_DMA_ERR = 2,
-	ATA_DMA_ACTIVE = 1,
-	ATA_HOB = 128,
-	ATA_NIEN = 2,
-	ATA_LBA = 64,
-	ATA_DEV1 = 16,
-	ATA_DEVICE_OBS = 160,
-	ATA_DEVCTL_OBS = 8,
-	ATA_BUSY = 128,
-	ATA_DRDY = 64,
-	ATA_DF = 32,
-	ATA_DSC = 16,
-	ATA_DRQ = 8,
-	ATA_CORR = 4,
-	ATA_SENSE = 2,
-	ATA_ERR = 1,
-	ATA_SRST = 4,
-	ATA_ICRC = 128,
-	ATA_BBK = 128,
-	ATA_UNC = 64,
-	ATA_MC = 32,
-	ATA_IDNF = 16,
-	ATA_MCR = 8,
-	ATA_ABORTED = 4,
-	ATA_TRK0NF = 2,
-	ATA_AMNF = 1,
-	ATAPI_LFS = 240,
-	ATAPI_EOM = 2,
-	ATAPI_ILI = 1,
-	ATAPI_IO = 2,
-	ATAPI_COD = 1,
-	ATA_REG_DATA = 0,
-	ATA_REG_ERR = 1,
-	ATA_REG_NSECT = 2,
-	ATA_REG_LBAL = 3,
-	ATA_REG_LBAM = 4,
-	ATA_REG_LBAH = 5,
-	ATA_REG_DEVICE = 6,
-	ATA_REG_STATUS = 7,
-	ATA_REG_FEATURE = 1,
-	ATA_REG_CMD = 7,
-	ATA_REG_BYTEL = 4,
-	ATA_REG_BYTEH = 5,
-	ATA_REG_DEVSEL = 6,
-	ATA_REG_IRQ = 2,
-	ATA_CMD_DEV_RESET = 8,
-	ATA_CMD_CHK_POWER = 229,
-	ATA_CMD_STANDBY = 226,
-	ATA_CMD_IDLE = 227,
-	ATA_CMD_EDD = 144,
-	ATA_CMD_DOWNLOAD_MICRO = 146,
-	ATA_CMD_DOWNLOAD_MICRO_DMA = 147,
-	ATA_CMD_NOP = 0,
-	ATA_CMD_FLUSH = 231,
-	ATA_CMD_FLUSH_EXT = 234,
-	ATA_CMD_ID_ATA = 236,
-	ATA_CMD_ID_ATAPI = 161,
-	ATA_CMD_SERVICE = 162,
-	ATA_CMD_READ = 200,
-	ATA_CMD_READ_EXT = 37,
-	ATA_CMD_READ_QUEUED = 38,
-	ATA_CMD_READ_STREAM_EXT = 43,
-	ATA_CMD_READ_STREAM_DMA_EXT = 42,
-	ATA_CMD_WRITE = 202,
-	ATA_CMD_WRITE_EXT = 53,
-	ATA_CMD_WRITE_QUEUED = 54,
-	ATA_CMD_WRITE_STREAM_EXT = 59,
-	ATA_CMD_WRITE_STREAM_DMA_EXT = 58,
-	ATA_CMD_WRITE_FUA_EXT = 61,
-	ATA_CMD_WRITE_QUEUED_FUA_EXT = 62,
-	ATA_CMD_FPDMA_READ = 96,
-	ATA_CMD_FPDMA_WRITE = 97,
-	ATA_CMD_NCQ_NON_DATA = 99,
-	ATA_CMD_FPDMA_SEND = 100,
-	ATA_CMD_FPDMA_RECV = 101,
-	ATA_CMD_PIO_READ = 32,
-	ATA_CMD_PIO_READ_EXT = 36,
-	ATA_CMD_PIO_WRITE = 48,
-	ATA_CMD_PIO_WRITE_EXT = 52,
-	ATA_CMD_READ_MULTI = 196,
-	ATA_CMD_READ_MULTI_EXT = 41,
-	ATA_CMD_WRITE_MULTI = 197,
-	ATA_CMD_WRITE_MULTI_EXT = 57,
-	ATA_CMD_WRITE_MULTI_FUA_EXT = 206,
-	ATA_CMD_SET_FEATURES = 239,
-	ATA_CMD_SET_MULTI = 198,
-	ATA_CMD_PACKET = 160,
-	ATA_CMD_VERIFY = 64,
-	ATA_CMD_VERIFY_EXT = 66,
-	ATA_CMD_WRITE_UNCORR_EXT = 69,
-	ATA_CMD_STANDBYNOW1 = 224,
-	ATA_CMD_IDLEIMMEDIATE = 225,
-	ATA_CMD_SLEEP = 230,
-	ATA_CMD_INIT_DEV_PARAMS = 145,
-	ATA_CMD_READ_NATIVE_MAX = 248,
-	ATA_CMD_READ_NATIVE_MAX_EXT = 39,
-	ATA_CMD_SET_MAX = 249,
-	ATA_CMD_SET_MAX_EXT = 55,
-	ATA_CMD_READ_LOG_EXT = 47,
-	ATA_CMD_WRITE_LOG_EXT = 63,
-	ATA_CMD_READ_LOG_DMA_EXT = 71,
-	ATA_CMD_WRITE_LOG_DMA_EXT = 87,
-	ATA_CMD_TRUSTED_NONDATA = 91,
-	ATA_CMD_TRUSTED_RCV = 92,
-	ATA_CMD_TRUSTED_RCV_DMA = 93,
-	ATA_CMD_TRUSTED_SND = 94,
-	ATA_CMD_TRUSTED_SND_DMA = 95,
-	ATA_CMD_PMP_READ = 228,
-	ATA_CMD_PMP_READ_DMA = 233,
-	ATA_CMD_PMP_WRITE = 232,
-	ATA_CMD_PMP_WRITE_DMA = 235,
-	ATA_CMD_CONF_OVERLAY = 177,
-	ATA_CMD_SEC_SET_PASS = 241,
-	ATA_CMD_SEC_UNLOCK = 242,
-	ATA_CMD_SEC_ERASE_PREP = 243,
-	ATA_CMD_SEC_ERASE_UNIT = 244,
-	ATA_CMD_SEC_FREEZE_LOCK = 245,
-	ATA_CMD_SEC_DISABLE_PASS = 246,
-	ATA_CMD_CONFIG_STREAM = 81,
-	ATA_CMD_SMART = 176,
-	ATA_CMD_MEDIA_LOCK = 222,
-	ATA_CMD_MEDIA_UNLOCK = 223,
-	ATA_CMD_DSM = 6,
-	ATA_CMD_CHK_MED_CRD_TYP = 209,
-	ATA_CMD_CFA_REQ_EXT_ERR = 3,
-	ATA_CMD_CFA_WRITE_NE = 56,
-	ATA_CMD_CFA_TRANS_SECT = 135,
-	ATA_CMD_CFA_ERASE = 192,
-	ATA_CMD_CFA_WRITE_MULT_NE = 205,
-	ATA_CMD_REQ_SENSE_DATA = 11,
-	ATA_CMD_SANITIZE_DEVICE = 180,
-	ATA_CMD_ZAC_MGMT_IN = 74,
-	ATA_CMD_ZAC_MGMT_OUT = 159,
-	ATA_CMD_RESTORE = 16,
-	ATA_SUBCMD_FPDMA_RECV_RD_LOG_DMA_EXT = 1,
-	ATA_SUBCMD_FPDMA_RECV_ZAC_MGMT_IN = 2,
-	ATA_SUBCMD_FPDMA_SEND_DSM = 0,
-	ATA_SUBCMD_FPDMA_SEND_WR_LOG_DMA_EXT = 2,
-	ATA_SUBCMD_NCQ_NON_DATA_ABORT_QUEUE = 0,
-	ATA_SUBCMD_NCQ_NON_DATA_SET_FEATURES = 5,
-	ATA_SUBCMD_NCQ_NON_DATA_ZERO_EXT = 6,
-	ATA_SUBCMD_NCQ_NON_DATA_ZAC_MGMT_OUT = 7,
-	ATA_SUBCMD_ZAC_MGMT_IN_REPORT_ZONES = 0,
-	ATA_SUBCMD_ZAC_MGMT_OUT_CLOSE_ZONE = 1,
-	ATA_SUBCMD_ZAC_MGMT_OUT_FINISH_ZONE = 2,
-	ATA_SUBCMD_ZAC_MGMT_OUT_OPEN_ZONE = 3,
-	ATA_SUBCMD_ZAC_MGMT_OUT_RESET_WRITE_POINTER = 4,
-	ATA_LOG_DIRECTORY = 0,
-	ATA_LOG_SATA_NCQ = 16,
-	ATA_LOG_NCQ_NON_DATA = 18,
-	ATA_LOG_NCQ_SEND_RECV = 19,
-	ATA_LOG_CDL = 24,
-	ATA_LOG_CDL_SIZE = 512,
-	ATA_LOG_IDENTIFY_DEVICE = 48,
-	ATA_LOG_SENSE_NCQ = 15,
-	ATA_LOG_SENSE_NCQ_SIZE = 1024,
-	ATA_LOG_CONCURRENT_POSITIONING_RANGES = 71,
-	ATA_LOG_SUPPORTED_CAPABILITIES = 3,
-	ATA_LOG_CURRENT_SETTINGS = 4,
-	ATA_LOG_SECURITY = 6,
-	ATA_LOG_SATA_SETTINGS = 8,
-	ATA_LOG_ZONED_INFORMATION = 9,
-	ATA_LOG_DEVSLP_OFFSET = 48,
-	ATA_LOG_DEVSLP_SIZE = 8,
-	ATA_LOG_DEVSLP_MDAT = 0,
-	ATA_LOG_DEVSLP_MDAT_MASK = 31,
-	ATA_LOG_DEVSLP_DETO = 1,
-	ATA_LOG_DEVSLP_VALID = 7,
-	ATA_LOG_DEVSLP_VALID_MASK = 128,
-	ATA_LOG_NCQ_PRIO_OFFSET = 9,
-	ATA_LOG_NCQ_SEND_RECV_SUBCMDS_OFFSET = 0,
-	ATA_LOG_NCQ_SEND_RECV_SUBCMDS_DSM = 1,
-	ATA_LOG_NCQ_SEND_RECV_DSM_OFFSET = 4,
-	ATA_LOG_NCQ_SEND_RECV_DSM_TRIM = 1,
-	ATA_LOG_NCQ_SEND_RECV_RD_LOG_OFFSET = 8,
-	ATA_LOG_NCQ_SEND_RECV_RD_LOG_SUPPORTED = 1,
-	ATA_LOG_NCQ_SEND_RECV_WR_LOG_OFFSET = 12,
-	ATA_LOG_NCQ_SEND_RECV_WR_LOG_SUPPORTED = 1,
-	ATA_LOG_NCQ_SEND_RECV_ZAC_MGMT_OFFSET = 16,
-	ATA_LOG_NCQ_SEND_RECV_ZAC_MGMT_OUT_SUPPORTED = 1,
-	ATA_LOG_NCQ_SEND_RECV_ZAC_MGMT_IN_SUPPORTED = 2,
-	ATA_LOG_NCQ_SEND_RECV_SIZE = 20,
-	ATA_LOG_NCQ_NON_DATA_SUBCMDS_OFFSET = 0,
-	ATA_LOG_NCQ_NON_DATA_ABORT_OFFSET = 0,
-	ATA_LOG_NCQ_NON_DATA_ABORT_NCQ = 1,
-	ATA_LOG_NCQ_NON_DATA_ABORT_ALL = 2,
-	ATA_LOG_NCQ_NON_DATA_ABORT_STREAMING = 4,
-	ATA_LOG_NCQ_NON_DATA_ABORT_NON_STREAMING = 8,
-	ATA_LOG_NCQ_NON_DATA_ABORT_SELECTED = 16,
-	ATA_LOG_NCQ_NON_DATA_ZAC_MGMT_OFFSET = 28,
-	ATA_LOG_NCQ_NON_DATA_ZAC_MGMT_OUT = 1,
-	ATA_LOG_NCQ_NON_DATA_SIZE = 64,
-	ATA_CMD_READ_LONG = 34,
-	ATA_CMD_READ_LONG_ONCE = 35,
-	ATA_CMD_WRITE_LONG = 50,
-	ATA_CMD_WRITE_LONG_ONCE = 51,
-	SETFEATURES_XFER = 3,
-	XFER_UDMA_7 = 71,
-	XFER_UDMA_6 = 70,
-	XFER_UDMA_5 = 69,
-	XFER_UDMA_4 = 68,
-	XFER_UDMA_3 = 67,
-	XFER_UDMA_2 = 66,
-	XFER_UDMA_1 = 65,
-	XFER_UDMA_0 = 64,
-	XFER_MW_DMA_4 = 36,
-	XFER_MW_DMA_3 = 35,
-	XFER_MW_DMA_2 = 34,
-	XFER_MW_DMA_1 = 33,
-	XFER_MW_DMA_0 = 32,
-	XFER_SW_DMA_2 = 18,
-	XFER_SW_DMA_1 = 17,
-	XFER_SW_DMA_0 = 16,
-	XFER_PIO_6 = 14,
-	XFER_PIO_5 = 13,
-	XFER_PIO_4 = 12,
-	XFER_PIO_3 = 11,
-	XFER_PIO_2 = 10,
-	XFER_PIO_1 = 9,
-	XFER_PIO_0 = 8,
-	XFER_PIO_SLOW = 0,
-	SETFEATURES_WC_ON = 2,
-	SETFEATURES_WC_OFF = 130,
-	SETFEATURES_RA_ON = 170,
-	SETFEATURES_RA_OFF = 85,
-	SETFEATURES_AAM_ON = 66,
-	SETFEATURES_AAM_OFF = 194,
-	SETFEATURES_SPINUP = 7,
-	SETFEATURES_SPINUP_TIMEOUT = 30000,
-	SETFEATURES_SATA_ENABLE = 16,
-	SETFEATURES_SATA_DISABLE = 144,
-	SETFEATURES_CDL = 13,
-	SATA_FPDMA_OFFSET = 1,
-	SATA_FPDMA_AA = 2,
-	SATA_DIPM = 3,
-	SATA_FPDMA_IN_ORDER = 4,
-	SATA_AN = 5,
-	SATA_SSP = 6,
-	SATA_DEVSLP = 9,
-	SETFEATURE_SENSE_DATA = 195,
-	SETFEATURE_SENSE_DATA_SUCC_NCQ = 196,
-	ATA_SET_MAX_ADDR = 0,
-	ATA_SET_MAX_PASSWD = 1,
-	ATA_SET_MAX_LOCK = 2,
-	ATA_SET_MAX_UNLOCK = 3,
-	ATA_SET_MAX_FREEZE_LOCK = 4,
-	ATA_SET_MAX_PASSWD_DMA = 5,
-	ATA_SET_MAX_UNLOCK_DMA = 6,
-	ATA_DCO_RESTORE = 192,
-	ATA_DCO_FREEZE_LOCK = 193,
-	ATA_DCO_IDENTIFY = 194,
-	ATA_DCO_SET = 195,
-	ATA_SMART_ENABLE = 216,
-	ATA_SMART_READ_VALUES = 208,
-	ATA_SMART_READ_THRESHOLDS = 209,
-	ATA_DSM_TRIM = 1,
-	ATA_SMART_LBAM_PASS = 79,
-	ATA_SMART_LBAH_PASS = 194,
-	ATAPI_PKT_DMA = 1,
-	ATAPI_DMADIR = 4,
-	ATAPI_CDB_LEN = 16,
-	SATA_PMP_MAX_PORTS = 15,
-	SATA_PMP_CTRL_PORT = 15,
-	SATA_PMP_GSCR_DWORDS = 128,
-	SATA_PMP_GSCR_PROD_ID = 0,
-	SATA_PMP_GSCR_REV = 1,
-	SATA_PMP_GSCR_PORT_INFO = 2,
-	SATA_PMP_GSCR_ERROR = 32,
-	SATA_PMP_GSCR_ERROR_EN = 33,
-	SATA_PMP_GSCR_FEAT = 64,
-	SATA_PMP_GSCR_FEAT_EN = 96,
-	SATA_PMP_PSCR_STATUS = 0,
-	SATA_PMP_PSCR_ERROR = 1,
-	SATA_PMP_PSCR_CONTROL = 2,
-	SATA_PMP_FEAT_BIST = 1,
-	SATA_PMP_FEAT_PMREQ = 2,
-	SATA_PMP_FEAT_DYNSSC = 4,
-	SATA_PMP_FEAT_NOTIFY = 8,
-	ATA_CBL_NONE = 0,
-	ATA_CBL_PATA40 = 1,
-	ATA_CBL_PATA80 = 2,
-	ATA_CBL_PATA40_SHORT = 3,
-	ATA_CBL_PATA_UNK = 4,
-	ATA_CBL_PATA_IGN = 5,
-	ATA_CBL_SATA = 6,
-	SCR_STATUS = 0,
-	SCR_ERROR = 1,
-	SCR_CONTROL = 2,
-	SCR_ACTIVE = 3,
-	SCR_NOTIFICATION = 4,
-	SERR_DATA_RECOVERED = 1,
-	SERR_COMM_RECOVERED = 2,
-	SERR_DATA = 256,
-	SERR_PERSISTENT = 512,
-	SERR_PROTOCOL = 1024,
-	SERR_INTERNAL = 2048,
-	SERR_PHYRDY_CHG = 65536,
-	SERR_PHY_INT_ERR = 131072,
-	SERR_COMM_WAKE = 262144,
-	SERR_10B_8B_ERR = 524288,
-	SERR_DISPARITY = 1048576,
-	SERR_CRC = 2097152,
-	SERR_HANDSHAKE = 4194304,
-	SERR_LINK_SEQ_ERR = 8388608,
-	SERR_TRANS_ST_ERROR = 16777216,
-	SERR_UNRECOG_FIS = 33554432,
-	SERR_DEV_XCHG = 67108864,
-};
-
-enum {
 	AT_PKT_END = -1,
 	BEYOND_PKT_END = -2,
 };
@@ -2461,6 +2040,7 @@ enum {
 
 enum {
 	EVENT_TRIGGER_FL_PROBE = 1,
+	EVENT_TRIGGER_FL_COUNT = 2,
 };
 
 enum {
@@ -3525,6 +3105,7 @@ enum {
 
 enum {
 	IOU_F_TWQ_LAZY_WAKE = 1,
+	IOU_F_TWQ_IN_WAKE = 2,
 };
 
 enum {
@@ -3564,6 +3145,7 @@ enum {
 enum {
 	IO_SQ_THREAD_SHOULD_STOP = 0,
 	IO_SQ_THREAD_SHOULD_PARK = 1,
+	IO_SQ_THREAD_EXITING = 2,
 };
 
 enum {
@@ -3874,6 +3456,7 @@ enum {
 	IRQTF_AFFINITY = 2,
 	IRQTF_FORCED_THREAD = 3,
 	IRQTF_READY = 4,
+	IRQTF_EXIT_WORK = 5,
 };
 
 enum {
@@ -4028,263 +3611,6 @@ enum {
 	LCOEF_WSEQIO = 4,
 	LCOEF_WRANDIO = 5,
 	NR_LCOEFS = 6,
-};
-
-enum {
-	LIBATA_MAX_PRD = 128,
-	LIBATA_DUMB_MAX_PRD = 64,
-	ATA_DEF_QUEUE = 1,
-	ATA_MAX_QUEUE = 32,
-	ATA_TAG_INTERNAL = 32,
-	ATA_SHORT_PAUSE = 16,
-	ATAPI_MAX_DRAIN = 16384,
-	ATA_ALL_DEVICES = 3,
-	ATA_SHT_EMULATED = 1,
-	ATA_SHT_THIS_ID = -1,
-	ATA_TFLAG_LBA48 = 1,
-	ATA_TFLAG_ISADDR = 2,
-	ATA_TFLAG_DEVICE = 4,
-	ATA_TFLAG_WRITE = 8,
-	ATA_TFLAG_LBA = 16,
-	ATA_TFLAG_FUA = 32,
-	ATA_TFLAG_POLLING = 64,
-	ATA_DFLAG_LBA = 1,
-	ATA_DFLAG_LBA48 = 2,
-	ATA_DFLAG_CDB_INTR = 4,
-	ATA_DFLAG_NCQ = 8,
-	ATA_DFLAG_FLUSH_EXT = 16,
-	ATA_DFLAG_ACPI_PENDING = 32,
-	ATA_DFLAG_ACPI_FAILED = 64,
-	ATA_DFLAG_AN = 128,
-	ATA_DFLAG_TRUSTED = 256,
-	ATA_DFLAG_FUA = 512,
-	ATA_DFLAG_DMADIR = 1024,
-	ATA_DFLAG_NCQ_SEND_RECV = 2048,
-	ATA_DFLAG_NCQ_PRIO = 4096,
-	ATA_DFLAG_CDL = 8192,
-	ATA_DFLAG_CFG_MASK = 16383,
-	ATA_DFLAG_PIO = 16384,
-	ATA_DFLAG_NCQ_OFF = 32768,
-	ATA_DFLAG_SLEEPING = 65536,
-	ATA_DFLAG_DUBIOUS_XFER = 131072,
-	ATA_DFLAG_NO_UNLOAD = 262144,
-	ATA_DFLAG_UNLOCK_HPA = 524288,
-	ATA_DFLAG_INIT_MASK = 1048575,
-	ATA_DFLAG_NCQ_PRIO_ENABLED = 1048576,
-	ATA_DFLAG_CDL_ENABLED = 2097152,
-	ATA_DFLAG_RESUMING = 4194304,
-	ATA_DFLAG_DETACH = 16777216,
-	ATA_DFLAG_DETACHED = 33554432,
-	ATA_DFLAG_DA = 67108864,
-	ATA_DFLAG_DEVSLP = 134217728,
-	ATA_DFLAG_ACPI_DISABLED = 268435456,
-	ATA_DFLAG_D_SENSE = 536870912,
-	ATA_DFLAG_FEATURES_MASK = 201341696,
-	ATA_DEV_UNKNOWN = 0,
-	ATA_DEV_ATA = 1,
-	ATA_DEV_ATA_UNSUP = 2,
-	ATA_DEV_ATAPI = 3,
-	ATA_DEV_ATAPI_UNSUP = 4,
-	ATA_DEV_PMP = 5,
-	ATA_DEV_PMP_UNSUP = 6,
-	ATA_DEV_SEMB = 7,
-	ATA_DEV_SEMB_UNSUP = 8,
-	ATA_DEV_ZAC = 9,
-	ATA_DEV_ZAC_UNSUP = 10,
-	ATA_DEV_NONE = 11,
-	ATA_LFLAG_NO_HRST = 2,
-	ATA_LFLAG_NO_SRST = 4,
-	ATA_LFLAG_ASSUME_ATA = 8,
-	ATA_LFLAG_ASSUME_SEMB = 16,
-	ATA_LFLAG_ASSUME_CLASS = 24,
-	ATA_LFLAG_NO_RETRY = 32,
-	ATA_LFLAG_DISABLED = 64,
-	ATA_LFLAG_SW_ACTIVITY = 128,
-	ATA_LFLAG_NO_LPM = 256,
-	ATA_LFLAG_RST_ONCE = 512,
-	ATA_LFLAG_CHANGED = 1024,
-	ATA_LFLAG_NO_DEBOUNCE_DELAY = 2048,
-	ATA_FLAG_SLAVE_POSS = 1,
-	ATA_FLAG_SATA = 2,
-	ATA_FLAG_NO_LPM = 4,
-	ATA_FLAG_NO_LOG_PAGE = 32,
-	ATA_FLAG_NO_ATAPI = 64,
-	ATA_FLAG_PIO_DMA = 128,
-	ATA_FLAG_PIO_LBA48 = 256,
-	ATA_FLAG_PIO_POLLING = 512,
-	ATA_FLAG_NCQ = 1024,
-	ATA_FLAG_NO_POWEROFF_SPINDOWN = 2048,
-	ATA_FLAG_NO_HIBERNATE_SPINDOWN = 4096,
-	ATA_FLAG_DEBUGMSG = 8192,
-	ATA_FLAG_FPDMA_AA = 16384,
-	ATA_FLAG_IGN_SIMPLEX = 32768,
-	ATA_FLAG_NO_IORDY = 65536,
-	ATA_FLAG_ACPI_SATA = 131072,
-	ATA_FLAG_AN = 262144,
-	ATA_FLAG_PMP = 524288,
-	ATA_FLAG_FPDMA_AUX = 1048576,
-	ATA_FLAG_EM = 2097152,
-	ATA_FLAG_SW_ACTIVITY = 4194304,
-	ATA_FLAG_NO_DIPM = 8388608,
-	ATA_FLAG_SAS_HOST = 16777216,
-	ATA_PFLAG_EH_PENDING = 1,
-	ATA_PFLAG_EH_IN_PROGRESS = 2,
-	ATA_PFLAG_FROZEN = 4,
-	ATA_PFLAG_RECOVERED = 8,
-	ATA_PFLAG_LOADING = 16,
-	ATA_PFLAG_SCSI_HOTPLUG = 64,
-	ATA_PFLAG_INITIALIZING = 128,
-	ATA_PFLAG_RESETTING = 256,
-	ATA_PFLAG_UNLOADING = 512,
-	ATA_PFLAG_UNLOADED = 1024,
-	ATA_PFLAG_RESUMING = 65536,
-	ATA_PFLAG_SUSPENDED = 131072,
-	ATA_PFLAG_PM_PENDING = 262144,
-	ATA_PFLAG_INIT_GTM_VALID = 524288,
-	ATA_PFLAG_PIO32 = 1048576,
-	ATA_PFLAG_PIO32CHANGE = 2097152,
-	ATA_PFLAG_EXTERNAL = 4194304,
-	ATA_QCFLAG_ACTIVE = 1,
-	ATA_QCFLAG_DMAMAP = 2,
-	ATA_QCFLAG_RTF_FILLED = 4,
-	ATA_QCFLAG_IO = 8,
-	ATA_QCFLAG_RESULT_TF = 16,
-	ATA_QCFLAG_CLEAR_EXCL = 32,
-	ATA_QCFLAG_QUIET = 64,
-	ATA_QCFLAG_RETRY = 128,
-	ATA_QCFLAG_HAS_CDL = 256,
-	ATA_QCFLAG_EH = 65536,
-	ATA_QCFLAG_SENSE_VALID = 131072,
-	ATA_QCFLAG_EH_SCHEDULED = 262144,
-	ATA_QCFLAG_EH_SUCCESS_CMD = 524288,
-	ATA_HOST_SIMPLEX = 1,
-	ATA_HOST_STARTED = 2,
-	ATA_HOST_PARALLEL_SCAN = 4,
-	ATA_HOST_IGNORE_ATA = 8,
-	ATA_HOST_NO_PART = 16,
-	ATA_HOST_NO_SSC = 32,
-	ATA_HOST_NO_DEVSLP = 64,
-	ATA_TMOUT_BOOT = 30000,
-	ATA_TMOUT_BOOT_QUICK = 7000,
-	ATA_TMOUT_INTERNAL_QUICK = 5000,
-	ATA_TMOUT_MAX_PARK = 30000,
-	ATA_TMOUT_FF_WAIT_LONG = 2000,
-	ATA_TMOUT_FF_WAIT = 800,
-	ATA_WAIT_AFTER_RESET = 150,
-	ATA_TMOUT_PMP_SRST_WAIT = 10000,
-	ATA_TMOUT_SPURIOUS_PHY = 10000,
-	BUS_UNKNOWN = 0,
-	BUS_DMA = 1,
-	BUS_IDLE = 2,
-	BUS_NOINTR = 3,
-	BUS_NODATA = 4,
-	BUS_TIMER = 5,
-	BUS_PIO = 6,
-	BUS_EDD = 7,
-	BUS_IDENTIFY = 8,
-	BUS_PACKET = 9,
-	PORT_UNKNOWN = 0,
-	PORT_ENABLED = 1,
-	PORT_DISABLED = 2,
-	ATA_NR_PIO_MODES = 7,
-	ATA_NR_MWDMA_MODES = 5,
-	ATA_NR_UDMA_MODES = 8,
-	ATA_SHIFT_PIO = 0,
-	ATA_SHIFT_MWDMA = 7,
-	ATA_SHIFT_UDMA = 12,
-	ATA_SHIFT_PRIO = 6,
-	ATA_PRIO_HIGH = 2,
-	ATA_DMA_PAD_SZ = 4,
-	ATA_ERING_SIZE = 32,
-	ATA_DEFER_LINK = 1,
-	ATA_DEFER_PORT = 2,
-	ATA_DEFER_LINK_EXCL = 3,
-	ATA_EH_DESC_LEN = 80,
-	ATA_EH_REVALIDATE = 1,
-	ATA_EH_SOFTRESET = 2,
-	ATA_EH_HARDRESET = 4,
-	ATA_EH_RESET = 6,
-	ATA_EH_ENABLE_LINK = 8,
-	ATA_EH_PARK = 32,
-	ATA_EH_GET_SUCCESS_SENSE = 64,
-	ATA_EH_SET_ACTIVE = 128,
-	ATA_EH_PERDEV_MASK = 225,
-	ATA_EH_ALL_ACTIONS = 15,
-	ATA_EHI_HOTPLUGGED = 1,
-	ATA_EHI_NO_AUTOPSY = 4,
-	ATA_EHI_QUIET = 8,
-	ATA_EHI_NO_RECOVERY = 16,
-	ATA_EHI_DID_SOFTRESET = 65536,
-	ATA_EHI_DID_HARDRESET = 131072,
-	ATA_EHI_PRINTINFO = 262144,
-	ATA_EHI_SETMODE = 524288,
-	ATA_EHI_POST_SETMODE = 1048576,
-	ATA_EHI_DID_PRINT_QUIRKS = 2097152,
-	ATA_EHI_DID_RESET = 196608,
-	ATA_EHI_TO_SLAVE_MASK = 12,
-	ATA_EH_MAX_TRIES = 5,
-	ATA_LINK_RESUME_TRIES = 5,
-	ATA_EH_DEV_TRIES = 3,
-	ATA_EH_PMP_TRIES = 5,
-	ATA_EH_PMP_LINK_TRIES = 3,
-	SATA_PMP_RW_TIMEOUT = 3000,
-	ATA_EH_CMD_TIMEOUT_TABLE_SIZE = 9,
-	ATA_QUIRK_DIAGNOSTIC = 1,
-	ATA_QUIRK_NODMA = 2,
-	ATA_QUIRK_NONCQ = 4,
-	ATA_QUIRK_MAX_SEC_128 = 8,
-	ATA_QUIRK_BROKEN_HPA = 16,
-	ATA_QUIRK_DISABLE = 32,
-	ATA_QUIRK_HPA_SIZE = 64,
-	ATA_QUIRK_IVB = 128,
-	ATA_QUIRK_STUCK_ERR = 256,
-	ATA_QUIRK_BRIDGE_OK = 512,
-	ATA_QUIRK_ATAPI_MOD16_DMA = 1024,
-	ATA_QUIRK_FIRMWARE_WARN = 2048,
-	ATA_QUIRK_1_5_GBPS = 4096,
-	ATA_QUIRK_NOSETXFER = 8192,
-	ATA_QUIRK_BROKEN_FPDMA_AA = 16384,
-	ATA_QUIRK_DUMP_ID = 32768,
-	ATA_QUIRK_MAX_SEC_LBA48 = 65536,
-	ATA_QUIRK_ATAPI_DMADIR = 131072,
-	ATA_QUIRK_NO_NCQ_TRIM = 262144,
-	ATA_QUIRK_NOLPM = 524288,
-	ATA_QUIRK_WD_BROKEN_LPM = 1048576,
-	ATA_QUIRK_ZERO_AFTER_TRIM = 2097152,
-	ATA_QUIRK_NO_DMA_LOG = 4194304,
-	ATA_QUIRK_NOTRIM = 8388608,
-	ATA_QUIRK_MAX_SEC_1024 = 16777216,
-	ATA_QUIRK_MAX_TRIM_128M = 33554432,
-	ATA_QUIRK_NO_NCQ_ON_ATI = 67108864,
-	ATA_QUIRK_NO_LPM_ON_ATI = 134217728,
-	ATA_QUIRK_NO_ID_DEV_LOG = 268435456,
-	ATA_QUIRK_NO_LOG_DIR = 536870912,
-	ATA_QUIRK_NO_FUA = 1073741824,
-	ATA_DMA_MASK_ATA = 1,
-	ATA_DMA_MASK_ATAPI = 2,
-	ATA_DMA_MASK_CFA = 4,
-	ATAPI_READ = 0,
-	ATAPI_WRITE = 1,
-	ATAPI_READ_CD = 2,
-	ATAPI_PASS_THRU = 3,
-	ATAPI_MISC = 4,
-	ATA_TIMING_SETUP = 1,
-	ATA_TIMING_ACT8B = 2,
-	ATA_TIMING_REC8B = 4,
-	ATA_TIMING_CYC8B = 8,
-	ATA_TIMING_8BIT = 14,
-	ATA_TIMING_ACTIVE = 16,
-	ATA_TIMING_RECOVER = 32,
-	ATA_TIMING_DMACK_HOLD = 64,
-	ATA_TIMING_CYCLE = 128,
-	ATA_TIMING_UDMA = 256,
-	ATA_TIMING_ALL = 511,
-	ATA_ACPI_FILTER_SETXFER = 1,
-	ATA_ACPI_FILTER_LOCK = 2,
-	ATA_ACPI_FILTER_DIPM = 4,
-	ATA_ACPI_FILTER_FPDMA_OFFSET = 8,
-	ATA_ACPI_FILTER_FPDMA_AA = 16,
-	ATA_ACPI_FILTER_DEFAULT = 7,
 };
 
 enum {
@@ -4760,13 +4086,6 @@ enum {
 };
 
 enum {
-	MMOP_OFFLINE = 0,
-	MMOP_ONLINE = 1,
-	MMOP_ONLINE_KERNEL = 2,
-	MMOP_ONLINE_MOVABLE = 3,
-};
-
-enum {
 	MM_FILEPAGES = 0,
 	MM_ANONPAGES = 1,
 	MM_SWAPENTS = 2,
@@ -4950,6 +4269,11 @@ enum {
 	NAPI_STATE_PREFER_BUSY_POLL = 7,
 	NAPI_STATE_THREADED = 8,
 	NAPI_STATE_SCHED_THREADED = 9,
+};
+
+enum {
+	NAT_KEEPALIVE_BATCH_SIZE = 16,
+	NAT_KEEPALIVE_BATCH_FULL = 1,
 };
 
 enum {
@@ -7271,6 +6595,40 @@ enum {
 	TCP_RECV_QUEUE = 1,
 	TCP_SEND_QUEUE = 2,
 	TCP_QUEUES_NR = 3,
+};
+
+enum {
+	TCP_V4_FLOW = 1,
+	UDP_V4_FLOW = 2,
+	SCTP_V4_FLOW = 3,
+	AH_ESP_V4_FLOW = 4,
+	TCP_V6_FLOW = 5,
+	UDP_V6_FLOW = 6,
+	SCTP_V6_FLOW = 7,
+	AH_ESP_V6_FLOW = 8,
+	AH_V4_FLOW = 9,
+	ESP_V4_FLOW = 10,
+	AH_V6_FLOW = 11,
+	ESP_V6_FLOW = 12,
+	IPV4_USER_FLOW = 13,
+	IP_USER_FLOW = 13,
+	IPV6_USER_FLOW = 14,
+	IPV4_FLOW = 16,
+	IPV6_FLOW = 17,
+	ETHER_FLOW = 18,
+	GTPU_V4_FLOW = 19,
+	GTPU_V6_FLOW = 20,
+	GTPC_V4_FLOW = 21,
+	GTPC_V6_FLOW = 22,
+	GTPC_TEID_V4_FLOW = 23,
+	GTPC_TEID_V6_FLOW = 24,
+	GTPU_EH_V4_FLOW = 25,
+	GTPU_EH_V6_FLOW = 26,
+	GTPU_UL_V4_FLOW = 27,
+	GTPU_UL_V6_FLOW = 28,
+	GTPU_DL_V4_FLOW = 29,
+	GTPU_DL_V6_FLOW = 30,
+	__FLOW_TYPE_COUNT = 31,
 };
 
 enum {
@@ -10157,41 +9515,6 @@ enum asymmetric_payload_bits {
 	asym_auth = 3,
 };
 
-enum ata_quirks {
-	__ATA_QUIRK_DIAGNOSTIC = 0,
-	__ATA_QUIRK_NODMA = 1,
-	__ATA_QUIRK_NONCQ = 2,
-	__ATA_QUIRK_MAX_SEC_128 = 3,
-	__ATA_QUIRK_BROKEN_HPA = 4,
-	__ATA_QUIRK_DISABLE = 5,
-	__ATA_QUIRK_HPA_SIZE = 6,
-	__ATA_QUIRK_IVB = 7,
-	__ATA_QUIRK_STUCK_ERR = 8,
-	__ATA_QUIRK_BRIDGE_OK = 9,
-	__ATA_QUIRK_ATAPI_MOD16_DMA = 10,
-	__ATA_QUIRK_FIRMWARE_WARN = 11,
-	__ATA_QUIRK_1_5_GBPS = 12,
-	__ATA_QUIRK_NOSETXFER = 13,
-	__ATA_QUIRK_BROKEN_FPDMA_AA = 14,
-	__ATA_QUIRK_DUMP_ID = 15,
-	__ATA_QUIRK_MAX_SEC_LBA48 = 16,
-	__ATA_QUIRK_ATAPI_DMADIR = 17,
-	__ATA_QUIRK_NO_NCQ_TRIM = 18,
-	__ATA_QUIRK_NOLPM = 19,
-	__ATA_QUIRK_WD_BROKEN_LPM = 20,
-	__ATA_QUIRK_ZERO_AFTER_TRIM = 21,
-	__ATA_QUIRK_NO_DMA_LOG = 22,
-	__ATA_QUIRK_NOTRIM = 23,
-	__ATA_QUIRK_MAX_SEC_1024 = 24,
-	__ATA_QUIRK_MAX_TRIM_128M = 25,
-	__ATA_QUIRK_NO_NCQ_ON_ATI = 26,
-	__ATA_QUIRK_NO_LPM_ON_ATI = 27,
-	__ATA_QUIRK_NO_ID_DEV_LOG = 28,
-	__ATA_QUIRK_NO_LOG_DIR = 29,
-	__ATA_QUIRK_NO_FUA = 30,
-	__ATA_QUIRK_MAX = 31,
-};
-
 enum audit_mode {
 	AUDIT_NORMAL = 0,
 	AUDIT_QUIET_DENIED = 1,
@@ -10556,27 +9879,28 @@ enum bpf_arg_type {
 	ARG_CONST_SIZE_OR_ZERO = 7,
 	ARG_PTR_TO_CTX = 8,
 	ARG_ANYTHING = 9,
-	ARG_PTR_TO_SPIN_LOCK = 10,
-	ARG_PTR_TO_SOCK_COMMON = 11,
-	ARG_PTR_TO_SOCKET = 12,
-	ARG_PTR_TO_BTF_ID = 13,
-	ARG_PTR_TO_RINGBUF_MEM = 14,
-	ARG_CONST_ALLOC_SIZE_OR_ZERO = 15,
-	ARG_PTR_TO_BTF_ID_SOCK_COMMON = 16,
-	ARG_PTR_TO_PERCPU_BTF_ID = 17,
-	ARG_PTR_TO_FUNC = 18,
-	ARG_PTR_TO_STACK = 19,
-	ARG_PTR_TO_CONST_STR = 20,
-	ARG_PTR_TO_TIMER = 21,
-	ARG_KPTR_XCHG_DEST = 22,
-	ARG_PTR_TO_DYNPTR = 23,
-	__BPF_ARG_TYPE_MAX = 24,
+	ARG_SCALAR = 10,
+	ARG_PTR_TO_SPIN_LOCK = 11,
+	ARG_PTR_TO_SOCK_COMMON = 12,
+	ARG_PTR_TO_SOCKET = 13,
+	ARG_PTR_TO_BTF_ID = 14,
+	ARG_PTR_TO_RINGBUF_MEM = 15,
+	ARG_CONST_ALLOC_SIZE_OR_ZERO = 16,
+	ARG_PTR_TO_BTF_ID_SOCK_COMMON = 17,
+	ARG_PTR_TO_PERCPU_BTF_ID = 18,
+	ARG_PTR_TO_FUNC = 19,
+	ARG_PTR_TO_STACK = 20,
+	ARG_PTR_TO_CONST_STR = 21,
+	ARG_PTR_TO_TIMER = 22,
+	ARG_KPTR_XCHG_DEST = 23,
+	ARG_PTR_TO_DYNPTR = 24,
+	__BPF_ARG_TYPE_MAX = 25,
 	ARG_PTR_TO_MAP_VALUE_OR_NULL = 259,
 	ARG_PTR_TO_MEM_OR_NULL = 260,
 	ARG_PTR_TO_CTX_OR_NULL = 264,
-	ARG_PTR_TO_SOCKET_OR_NULL = 268,
-	ARG_PTR_TO_STACK_OR_NULL = 275,
-	ARG_PTR_TO_BTF_ID_OR_NULL = 269,
+	ARG_PTR_TO_SOCKET_OR_NULL = 269,
+	ARG_PTR_TO_STACK_OR_NULL = 276,
+	ARG_PTR_TO_BTF_ID_OR_NULL = 270,
 	ARG_PTR_TO_UNINIT_MEM = 67141636,
 	ARG_PTR_TO_FIXED_SIZE_MEM = 262148,
 	__BPF_ARG_TYPE_LIMIT = 134217727,
@@ -15965,11 +15289,12 @@ enum hwmon_sensor_types {
 	hwmon_curr = 3,
 	hwmon_power = 4,
 	hwmon_energy = 5,
-	hwmon_humidity = 6,
-	hwmon_fan = 7,
-	hwmon_pwm = 8,
-	hwmon_intrusion = 9,
-	hwmon_max = 10,
+	hwmon_energy64 = 6,
+	hwmon_humidity = 7,
+	hwmon_fan = 8,
+	hwmon_pwm = 9,
+	hwmon_intrusion = 10,
+	hwmon_max = 11,
 };
 
 enum hwmon_temp_attributes {
@@ -17732,7 +17057,12 @@ enum linux_mptcp_mib_field {
 	MPTCP_MIB_RCVWNDCONFLICT = 68,
 	MPTCP_MIB_CURRESTAB = 69,
 	MPTCP_MIB_BLACKHOLE = 70,
-	__MPTCP_MIB_MAX = 71,
+	MPTCP_MIB_MPCAPABLEDATAFALLBACK = 71,
+	MPTCP_MIB_MD5SIGFALLBACK = 72,
+	MPTCP_MIB_DSSFALLBACK = 73,
+	MPTCP_MIB_SIMULTCONNFALLBACK = 74,
+	MPTCP_MIB_FALLBACKFAILED = 75,
+	__MPTCP_MIB_MAX = 76,
 };
 
 enum locality_types {
@@ -18098,6 +17428,17 @@ enum meminit_context {
 	MEMINIT_HOTPLUG = 1,
 };
 
+enum memory_block_state {
+	MEM_ONLINE = 0,
+	MEM_GOING_OFFLINE = 1,
+	MEM_OFFLINE = 2,
+	MEM_GOING_ONLINE = 3,
+	MEM_CANCEL_ONLINE = 4,
+	MEM_CANCEL_OFFLINE = 5,
+	MEM_PREPARE_ONLINE = 6,
+	MEM_FINISH_OFFLINE = 7,
+};
+
 enum memory_type {
 	MEMORY_DEVICE_PRIVATE = 1,
 	MEMORY_DEVICE_COHERENT = 2,
@@ -18252,6 +17593,13 @@ enum mmio_mitigations {
 	MMIO_MITIGATION_OFF = 0,
 	MMIO_MITIGATION_UCODE_NEEDED = 1,
 	MMIO_MITIGATION_VERW = 2,
+};
+
+enum mmop {
+	MMOP_OFFLINE = 0,
+	MMOP_ONLINE = 1,
+	MMOP_ONLINE_KERNEL = 2,
+	MMOP_ONLINE_MOVABLE = 3,
 };
 
 enum mmu_notifier_event {
@@ -19434,7 +18782,7 @@ enum nvmem_type {
 };
 
 enum objext_flags {
-	OBJEXTS_ALLOC_FAIL = 4,
+	OBJEXTS_ALLOC_FAIL = 1,
 	__NR_OBJEXTS_FLAGS = 8,
 };
 
@@ -21467,6 +20815,7 @@ enum rpm_status {
 	RPM_RESUMING = 1,
 	RPM_SUSPENDED = 2,
 	RPM_SUSPENDING = 3,
+	RPM_BLOCKED = 4,
 };
 
 enum rq_end_io_ret {
@@ -22236,49 +21585,53 @@ enum skb_drop_reason {
 	SKB_DROP_REASON_TC_EGRESS = 55,
 	SKB_DROP_REASON_SECURITY_HOOK = 56,
 	SKB_DROP_REASON_QDISC_DROP = 57,
-	SKB_DROP_REASON_CPU_BACKLOG = 58,
-	SKB_DROP_REASON_XDP = 59,
-	SKB_DROP_REASON_TC_INGRESS = 60,
-	SKB_DROP_REASON_UNHANDLED_PROTO = 61,
-	SKB_DROP_REASON_SKB_CSUM = 62,
-	SKB_DROP_REASON_SKB_GSO_SEG = 63,
-	SKB_DROP_REASON_SKB_UCOPY_FAULT = 64,
-	SKB_DROP_REASON_DEV_HDR = 65,
-	SKB_DROP_REASON_DEV_READY = 66,
-	SKB_DROP_REASON_FULL_RING = 67,
-	SKB_DROP_REASON_NOMEM = 68,
-	SKB_DROP_REASON_HDR_TRUNC = 69,
-	SKB_DROP_REASON_TAP_FILTER = 70,
-	SKB_DROP_REASON_TAP_TXFILTER = 71,
-	SKB_DROP_REASON_ICMP_CSUM = 72,
-	SKB_DROP_REASON_INVALID_PROTO = 73,
-	SKB_DROP_REASON_IP_INADDRERRORS = 74,
-	SKB_DROP_REASON_IP_INNOROUTES = 75,
-	SKB_DROP_REASON_PKT_TOO_BIG = 76,
-	SKB_DROP_REASON_DUP_FRAG = 77,
-	SKB_DROP_REASON_FRAG_REASM_TIMEOUT = 78,
-	SKB_DROP_REASON_FRAG_TOO_FAR = 79,
-	SKB_DROP_REASON_TCP_MINTTL = 80,
-	SKB_DROP_REASON_IPV6_BAD_EXTHDR = 81,
-	SKB_DROP_REASON_IPV6_NDISC_FRAG = 82,
-	SKB_DROP_REASON_IPV6_NDISC_HOP_LIMIT = 83,
-	SKB_DROP_REASON_IPV6_NDISC_BAD_CODE = 84,
-	SKB_DROP_REASON_IPV6_NDISC_BAD_OPTIONS = 85,
-	SKB_DROP_REASON_IPV6_NDISC_NS_OTHERHOST = 86,
-	SKB_DROP_REASON_QUEUE_PURGE = 87,
-	SKB_DROP_REASON_TC_COOKIE_ERROR = 88,
-	SKB_DROP_REASON_PACKET_SOCK_ERROR = 89,
-	SKB_DROP_REASON_TC_CHAIN_NOTFOUND = 90,
-	SKB_DROP_REASON_TC_RECLASSIFY_LOOP = 91,
-	SKB_DROP_REASON_VXLAN_INVALID_HDR = 92,
-	SKB_DROP_REASON_VXLAN_VNI_NOT_FOUND = 93,
-	SKB_DROP_REASON_MAC_INVALID_SOURCE = 94,
-	SKB_DROP_REASON_VXLAN_ENTRY_EXISTS = 95,
-	SKB_DROP_REASON_NO_TX_TARGET = 96,
-	SKB_DROP_REASON_IP_TUNNEL_ECN = 97,
-	SKB_DROP_REASON_TUNNEL_TXINFO = 98,
-	SKB_DROP_REASON_LOCAL_MAC = 99,
-	SKB_DROP_REASON_MAX = 100,
+	SKB_DROP_REASON_FQ_BAND_LIMIT = 58,
+	SKB_DROP_REASON_FQ_HORIZON_LIMIT = 59,
+	SKB_DROP_REASON_FQ_FLOW_LIMIT = 60,
+	SKB_DROP_REASON_CPU_BACKLOG = 61,
+	SKB_DROP_REASON_XDP = 62,
+	SKB_DROP_REASON_TC_INGRESS = 63,
+	SKB_DROP_REASON_UNHANDLED_PROTO = 64,
+	SKB_DROP_REASON_SKB_CSUM = 65,
+	SKB_DROP_REASON_SKB_GSO_SEG = 66,
+	SKB_DROP_REASON_SKB_BAD_GSO = 67,
+	SKB_DROP_REASON_SKB_UCOPY_FAULT = 68,
+	SKB_DROP_REASON_DEV_HDR = 69,
+	SKB_DROP_REASON_DEV_READY = 70,
+	SKB_DROP_REASON_FULL_RING = 71,
+	SKB_DROP_REASON_NOMEM = 72,
+	SKB_DROP_REASON_HDR_TRUNC = 73,
+	SKB_DROP_REASON_TAP_FILTER = 74,
+	SKB_DROP_REASON_TAP_TXFILTER = 75,
+	SKB_DROP_REASON_ICMP_CSUM = 76,
+	SKB_DROP_REASON_INVALID_PROTO = 77,
+	SKB_DROP_REASON_IP_INADDRERRORS = 78,
+	SKB_DROP_REASON_IP_INNOROUTES = 79,
+	SKB_DROP_REASON_PKT_TOO_BIG = 80,
+	SKB_DROP_REASON_DUP_FRAG = 81,
+	SKB_DROP_REASON_FRAG_REASM_TIMEOUT = 82,
+	SKB_DROP_REASON_FRAG_TOO_FAR = 83,
+	SKB_DROP_REASON_TCP_MINTTL = 84,
+	SKB_DROP_REASON_IPV6_BAD_EXTHDR = 85,
+	SKB_DROP_REASON_IPV6_NDISC_FRAG = 86,
+	SKB_DROP_REASON_IPV6_NDISC_HOP_LIMIT = 87,
+	SKB_DROP_REASON_IPV6_NDISC_BAD_CODE = 88,
+	SKB_DROP_REASON_IPV6_NDISC_BAD_OPTIONS = 89,
+	SKB_DROP_REASON_IPV6_NDISC_NS_OTHERHOST = 90,
+	SKB_DROP_REASON_QUEUE_PURGE = 91,
+	SKB_DROP_REASON_TC_COOKIE_ERROR = 92,
+	SKB_DROP_REASON_PACKET_SOCK_ERROR = 93,
+	SKB_DROP_REASON_TC_CHAIN_NOTFOUND = 94,
+	SKB_DROP_REASON_TC_RECLASSIFY_LOOP = 95,
+	SKB_DROP_REASON_VXLAN_INVALID_HDR = 96,
+	SKB_DROP_REASON_VXLAN_VNI_NOT_FOUND = 97,
+	SKB_DROP_REASON_MAC_INVALID_SOURCE = 98,
+	SKB_DROP_REASON_VXLAN_ENTRY_EXISTS = 99,
+	SKB_DROP_REASON_NO_TX_TARGET = 100,
+	SKB_DROP_REASON_IP_TUNNEL_ECN = 101,
+	SKB_DROP_REASON_TUNNEL_TXINFO = 102,
+	SKB_DROP_REASON_LOCAL_MAC = 103,
+	SKB_DROP_REASON_MAX = 104,
 	SKB_DROP_REASON_SUBSYS_MASK = 4294901760,
 };
 
@@ -22872,6 +22225,12 @@ enum tca_id {
 
 enum tcf_proto_ops_flags {
 	TCF_PROTO_OPS_DOIT_UNLOCKED = 1,
+};
+
+enum tcf_tp_insert_state {
+	TP_NOT_CREATED = 0,
+	TP_CREATED = 1,
+	TP_NOT_OWNED = 2,
 };
 
 enum tcp_ca_ack_event_flags {
@@ -26452,6 +25811,10 @@ typedef struct {
 
 typedef struct {
 	void *lock;
+} class_console_lock_t;
+
+typedef struct {
+	void *lock;
 } class_cpus_read_lock_t;
 
 struct raw_spinlock;
@@ -26478,6 +25841,11 @@ typedef struct {
 	void *lock;
 	long unsigned int flags;
 } class_irqsave_t;
+
+typedef struct {
+	void *lock;
+	unsigned int flags;
+} class_no_notify_signal_t;
 
 struct perf_cpu_context;
 
@@ -26604,6 +25972,12 @@ typedef struct {
 	struct rq *rq;
 	struct rq_flags rf;
 } class_task_rq_lock_t;
+
+struct tty_struct;
+
+typedef struct {
+	struct tty_struct *lock;
+} class_tty_port_tty_t;
 
 typedef struct {
 	rwlock_t *lock;
@@ -27170,13 +26544,15 @@ typedef struct {
 } socket_lock_t;
 
 typedef struct {
+	long unsigned int val;
+} swp_entry_t;
+
+typedef swp_entry_t softleaf_t;
+
+typedef struct {
 	char *from;
 	char *to;
 } substring_t;
-
-typedef struct {
-	long unsigned int val;
-} swp_entry_t;
 
 typedef struct {
 	unsigned int clock_rate;
@@ -27977,7 +27353,7 @@ struct __kernel_old_itimerval {
 
 struct __kernel_old_timespec {
 	__kernel_old_time_t tv_sec;
-	long int tv_nsec;
+	__kernel_long_t tv_nsec;
 };
 
 struct __kernel_sock_timeval {
@@ -28874,6 +28250,8 @@ struct aa_task_ctx {
 	struct aa_label *onexec;
 	struct aa_label *previous;
 	u64 token;
+	struct callback_head label_replacement_tw;
+	bool label_replacement_pending;
 };
 
 struct seq_net_private {
@@ -29276,6 +28654,7 @@ struct bin_attribute {
 struct acpi_data_attr {
 	struct bin_attribute attr;
 	u64 addr;
+	char filename[8];
 };
 
 typedef void *acpi_handle;
@@ -30059,6 +29438,7 @@ struct dev_pm_info {
 	bool syscore: 1;
 	bool no_pm_callbacks: 1;
 	bool async_in_progress: 1;
+	bool smart_suspend: 1;
 	bool must_resume: 1;
 	bool may_skip_resume: 1;
 	struct hrtimer suspend_timer;
@@ -33979,6 +33359,7 @@ struct akcipher_testvec {
 	unsigned int param_len;
 	unsigned int m_size;
 	unsigned int c_size;
+	int verify_error;
 	bool public_key_vec;
 	bool siggen_sigver_test;
 	enum OID algo;
@@ -34257,6 +33638,8 @@ struct gpio_chip {
 	int (*get_multiple)(struct gpio_chip *, long unsigned int *, long unsigned int *);
 	void (*set)(struct gpio_chip *, unsigned int, int);
 	void (*set_multiple)(struct gpio_chip *, long unsigned int *, long unsigned int *);
+	int (*set_rv)(struct gpio_chip *, unsigned int, int);
+	int (*set_multiple_rv)(struct gpio_chip *, long unsigned int *, long unsigned int *);
 	int (*set_config)(struct gpio_chip *, unsigned int, long unsigned int);
 	int (*to_irq)(struct gpio_chip *, unsigned int);
 	void (*dbg_show)(struct seq_file *, struct gpio_chip *);
@@ -34727,7 +34110,7 @@ struct pmu {
 	int (*commit_txn)(struct pmu *);
 	void (*cancel_txn)(struct pmu *);
 	int (*event_idx)(struct perf_event *);
-	void (*sched_task)(struct perf_event_pmu_context *, bool);
+	void (*sched_task)(struct perf_event_pmu_context *, struct task_struct *, bool);
 	struct kmem_cache *task_ctx_cache;
 	void (*swap_task_ctx)(struct perf_event_pmu_context *, struct perf_event_pmu_context *);
 	void * (*setup_aux)(struct perf_event *, void **, int, bool);
@@ -35717,7 +35100,7 @@ struct assoc_array_edit {
 	struct assoc_array_ptr **leaf_p;
 	struct assoc_array_ptr *dead_leaf;
 	struct assoc_array_ptr *new_meta[3];
-	struct assoc_array_ptr *excised_meta[1];
+	struct assoc_array_ptr *excised_meta[2];
 	struct assoc_array_ptr *excised_subtree;
 	struct assoc_array_ptr **set_backpointers[16];
 	struct assoc_array_ptr *set_backpointers_to;
@@ -36591,6 +35974,7 @@ struct backing_aio {
 	struct kiocb iocb;
 	refcount_t ref;
 	struct kiocb *orig_iocb;
+	bool is_write;
 	void (*end_write)(struct file *, loff_t, ssize_t);
 	struct work_struct work;
 	long int res;
@@ -36742,8 +36126,16 @@ struct backing_file_ctx {
 	void (*end_write)(struct file *, loff_t, ssize_t);
 };
 
+struct backing_file_security_layer {
+	struct path path;
+	u32 mounter_sid;
+	u32 fd_sid;
+};
+
 struct backing_file_security_struct {
 	u32 uf_sid;
+	u32 layer_count;
+	struct backing_file_security_layer *layers;
 };
 
 struct backlight_properties {
@@ -37803,6 +37195,7 @@ struct blkg_policy_data {
 	struct blkcg_gq *blkg;
 	int plid;
 	bool online;
+	struct callback_head callback_head;
 };
 
 struct blkg_rwstat {
@@ -38578,6 +37971,13 @@ union bpf_attr {
 				};
 				__u64 expected_revision;
 			} netkit;
+			struct {
+				union {
+					__u32 relative_fd;
+					__u32 relative_id;
+				};
+				__u64 expected_revision;
+			} cgroup;
 		};
 	} link_create;
 	struct {
@@ -39317,7 +38717,10 @@ struct sock {
 	u32 sk_dst_pending_confirm;
 	u32 sk_pacing_status;
 	struct page_frag sk_frag;
-	struct timer_list sk_timer;
+	union {
+		struct timer_list sk_timer;
+		struct timer_list mptcp_retransmit_timer;
+	};
 	long unsigned int sk_pacing_rate;
 	atomic_t sk_zckey;
 	atomic_t sk_tskey;
@@ -40069,6 +39472,8 @@ struct bpf_mem_alloc {
 	struct obj_cgroup *objcg;
 	bool percpu;
 	struct work_struct work;
+	void (*dtor_ctx_free)(void *);
+	void *dtor_ctx;
 };
 
 struct pcpu_freelist_node;
@@ -40114,10 +39519,6 @@ struct bpf_htab {
 	struct bpf_mem_alloc pcpu_ma;
 	struct bucket *buckets;
 	void *elems;
-	long: 64;
-	long: 64;
-	long: 64;
-	long: 64;
 	long: 64;
 	long: 64;
 	long: 64;
@@ -40238,6 +39639,7 @@ struct bpf_insn_aux_data {
 	bool prune_point;
 	bool force_checkpoint;
 	bool calls_callback;
+	bool jump_target;
 };
 
 typedef void (*bpf_insn_print_t)(void *, const char *, ...);
@@ -41258,6 +40660,8 @@ struct bpf_mem_cache {
 	int percpu_size;
 	bool draining;
 	struct bpf_mem_cache *tgt;
+	void (*dtor)(void *, void *);
+	void *dtor_ctx;
 	struct llist_head free_by_rcu;
 	struct llist_node *free_by_rcu_tail;
 	struct llist_head waiting_for_gp;
@@ -41269,6 +40673,7 @@ struct bpf_mem_cache {
 	struct llist_head waiting_for_gp_ttrace;
 	struct callback_head rcu_ttrace;
 	atomic_t call_rcu_ttrace_in_progress;
+	raw_spinlock_t lock;
 };
 
 struct bpf_mem_caches {
@@ -41350,6 +40755,7 @@ struct bpf_netns_link {
 typedef unsigned int nf_hookfn(void *, struct sk_buff *, const struct nf_hook_state *);
 
 struct nf_hook_ops {
+	struct callback_head rcu;
 	nf_hookfn *hook;
 	struct net_device *dev;
 	void *priv;
@@ -44390,6 +43796,7 @@ struct bsg_set {
 	struct bsg_device *bd;
 	bsg_job_fn *job_fn;
 	bsg_timeout_fn *timeout_fn;
+	unsigned int reply_len;
 };
 
 typedef bool busy_tag_iter_fn(struct request *, void *);
@@ -46366,7 +45773,7 @@ struct buffer_page {
 
 struct buffer_ref {
 	struct trace_buffer *buffer;
-	void *page;
+	struct buffer_data_read_page *rpage;
 	int cpu;
 	refcount_t refcount;
 };
@@ -46452,7 +45859,6 @@ struct bus_type {
 	void (*dma_cleanup)(struct device *);
 	const struct dev_pm_ops *pm;
 	bool driver_override;
-	bool need_parent_lock;
 };
 
 struct bvec_iter_all {
@@ -47230,6 +46636,7 @@ struct cgroup_bpf {
 	struct bpf_prog_array *effective[38];
 	struct hlist_head progs[38];
 	u8 flags[38];
+	u64 revisions[38];
 	struct list_head storages;
 	struct bpf_prog_array *inactive;
 	struct percpu_ref refcnt;
@@ -47295,6 +46702,8 @@ struct cgroup {
 	struct cgroup_freezer_state freezer;
 	struct bpf_local_storage *bpf_cgrp_storage;
 	struct cgroup *ancestors[0];
+	long: 64;
+	long: 64;
 	long: 64;
 };
 
@@ -47704,7 +47113,7 @@ struct common_datum;
 struct constraint_node;
 
 struct class_datum {
-	u32 value;
+	u16 value;
 	char *comkey;
 	struct common_datum *comdatum;
 	struct symtab permissions;
@@ -50336,39 +49745,6 @@ struct cper_sec_proc_ia {
 	u8 cpuid[48];
 };
 
-struct cper_sec_prot_err {
-	u64 valid_bits;
-	u8 agent_type;
-	u8 reserved[7];
-	union {
-		u64 rcrb_base_addr;
-		struct {
-			u8 function;
-			u8 device;
-			u8 bus;
-			u16 segment;
-			u8 reserved_1[3];
-		} __attribute__((packed));
-	} agent_addr;
-	struct {
-		u16 vendor_id;
-		u16 device_id;
-		u16 subsystem_vendor_id;
-		u16 subsystem_id;
-		u8 class_code[2];
-		u16 slot;
-		u8 reserved_1[4];
-	} device_id;
-	struct {
-		u32 lower_dw;
-		u32 upper_dw;
-	} dev_serial_num;
-	u8 capability[60];
-	u16 dvsec_len;
-	u16 err_len;
-	u8 reserved_2[4];
-} __attribute__((packed));
-
 struct cpio_data {
 	void *data;
 	size_t size;
@@ -51960,7 +51336,7 @@ struct cpuset {
 	int relax_domain_level;
 	int nr_subparts;
 	int partition_root_state;
-	int nr_deadline_tasks;
+	atomic_t nr_deadline_tasks;
 	int nr_migrate_dl_tasks;
 	u64 sum_migrate_dl_bw;
 	enum prs_errcode prs_err;
@@ -52115,6 +51491,7 @@ struct cros_ec_device;
 
 struct cros_ec_dev {
 	struct device class_dev;
+	const struct attribute_group *group;
 	struct cros_ec_device *ec_dev;
 	struct device *dev;
 	struct cros_ec_debugfs *debug_info;
@@ -52702,6 +52079,7 @@ struct ctrl_dump_policy_ctx {
 	struct netlink_policy_dump_state *state;
 	const struct genl_family *rt;
 	struct genl_op_iter *op_iter;
+	struct module *owner;
 	u32 op;
 	u16 fam_id;
 	u8 dump_map: 1;
@@ -52844,6 +52222,39 @@ struct cxl_cper_event_rec {
 	union cxl_event event;
 };
 
+struct cxl_cper_sec_prot_err {
+	u64 valid_bits;
+	u8 agent_type;
+	u8 reserved[7];
+	union {
+		u64 rcrb_base_addr;
+		struct {
+			u8 function;
+			u8 device;
+			u8 bus;
+			u16 segment;
+			u8 reserved_1[3];
+		} __attribute__((packed));
+	} agent_addr;
+	struct {
+		u16 vendor_id;
+		u16 device_id;
+		u16 subsystem_vendor_id;
+		u16 subsystem_id;
+		u8 class_code[2];
+		u16 slot;
+		u8 reserved_1[4];
+	} device_id;
+	struct {
+		u32 lower_dw;
+		u32 upper_dw;
+	} dev_serial_num;
+	u8 capability[60];
+	u16 dvsec_len;
+	u16 err_len;
+	u8 reserved_2[4];
+} __attribute__((packed));
+
 struct cxl_cper_work_data {
 	enum cxl_event_type event_type;
 	struct cxl_cper_event_rec rec;
@@ -52941,6 +52352,8 @@ struct cxl_mbox_cmd;
 
 struct cxl_mailbox {
 	struct device *host;
+	long unsigned int enabled_cmds[1];
+	long unsigned int exclusive_cmds[1];
 	size_t payload_size;
 	struct mutex mbox_mutex;
 	struct rcuwait mbox_wait;
@@ -53253,8 +52666,6 @@ struct cxl_memdev_state {
 	struct cxl_dev_state cxlds;
 	size_t lsa_size;
 	char firmware_version[16];
-	long unsigned int enabled_cmds[1];
-	long unsigned int exclusive_cmds[1];
 	u64 total_bytes;
 	u64 volatile_only_bytes;
 	u64 persistent_only_bytes;
@@ -53274,7 +52685,7 @@ struct cxl_memdev_state {
 struct cxl_nvdimm {
 	struct device dev;
 	struct cxl_memdev *cxlmd;
-	u8 dev_id[19];
+	u8 dev_id[21];
 };
 
 struct nvdimm_bus;
@@ -53434,7 +52845,9 @@ struct cxl_root_decoder {
 	atomic_t region_id;
 	cxl_hpa_to_spa_fn hpa_to_spa;
 	void *platform_data;
-	struct mutex range_lock;
+	struct mutex regions_lock;
+	struct xarray regions;
+	bool dead;
 	int qos_class;
 	struct cxl_switch_decoder cxlsd;
 };
@@ -53629,6 +53042,7 @@ struct damon_ctx {
 	struct damon_callback callback;
 	struct list_head adaptive_targets;
 	struct list_head schemes;
+	long unsigned int last_nr_regions;
 };
 
 struct damon_region {
@@ -53847,7 +53261,6 @@ struct damon_target {
 };
 
 struct damon_young_walk_private {
-	long unsigned int *folio_sz;
 	bool young;
 };
 
@@ -55186,6 +54599,7 @@ struct device_type {
 	char * (*devnode)(const struct device *, umode_t *, kuid_t *, kgid_t *);
 	void (*release)(struct device *);
 	const struct dev_pm_ops *pm;
+	bool need_parent_lock;
 };
 
 struct devid_map {
@@ -59869,6 +59283,8 @@ struct ethtool_rxnfc;
 
 struct ethtool_rxfh_param;
 
+struct ethtool_rxfh_fields;
+
 struct ethtool_rxfh_context;
 
 struct kernel_ethtool_ts_info;
@@ -59882,9 +59298,10 @@ struct ethtool_rmon_stats;
 struct ethtool_rmon_hist_range;
 
 struct ethtool_ops {
+	u32 supported_input_xfrm: 8;
 	u32 cap_link_lanes_supported: 1;
 	u32 cap_rss_ctx_supported: 1;
-	u32 cap_rss_sym_xor_supported: 1;
+	u32 rxfh_per_ctx_fields: 1;
 	u32 rxfh_per_ctx_key: 1;
 	u32 cap_rss_rxnfc_adds: 1;
 	u32 rxfh_indir_space;
@@ -59931,6 +59348,8 @@ struct ethtool_ops {
 	u32 (*get_rxfh_indir_size)(struct net_device *);
 	int (*get_rxfh)(struct net_device *, struct ethtool_rxfh_param *);
 	int (*set_rxfh)(struct net_device *, struct ethtool_rxfh_param *, struct netlink_ext_ack *);
+	int (*get_rxfh_fields)(struct net_device *, struct ethtool_rxfh_fields *);
+	int (*set_rxfh_fields)(struct net_device *, const struct ethtool_rxfh_fields *, struct netlink_ext_ack *);
 	int (*create_rxfh_context)(struct net_device *, struct ethtool_rxfh_context *, const struct ethtool_rxfh_param *, struct netlink_ext_ack *);
 	int (*modify_rxfh_context)(struct net_device *, struct ethtool_rxfh_context *, const struct ethtool_rxfh_param *, struct netlink_ext_ack *);
 	int (*remove_rxfh_context)(struct net_device *, struct ethtool_rxfh_context *, u32, struct netlink_ext_ack *);
@@ -60198,6 +59617,12 @@ struct ethtool_rxfh_context {
 	u8 data[0];
 };
 
+struct ethtool_rxfh_fields {
+	u32 data;
+	u32 flow_type;
+	u32 rss_context;
+};
+
 struct ethtool_rxfh_param {
 	u8 hfunc;
 	u32 indir_size;
@@ -60300,8 +59725,6 @@ struct ethtool_wolinfo {
 
 struct event_trigger_data;
 
-struct event_trigger_ops;
-
 struct event_command {
 	struct list_head list;
 	char *name;
@@ -60312,7 +59735,11 @@ struct event_command {
 	void (*unreg)(char *, struct event_trigger_data *, struct trace_event_file *);
 	void (*unreg_all)(struct trace_event_file *);
 	int (*set_filter)(char *, struct event_trigger_data *, struct trace_event_file *);
-	struct event_trigger_ops * (*get_trigger_ops)(char *, char *);
+	void (*trigger)(struct event_trigger_data *, struct trace_buffer *, void *, struct ring_buffer_event *);
+	bool (*count_func)(struct event_trigger_data *, struct trace_buffer *, void *, struct ring_buffer_event *);
+	int (*init)(struct event_trigger_data *);
+	void (*free)(struct event_trigger_data *);
+	int (*print)(struct seq_file *, struct event_trigger_data *);
 };
 
 struct event_counter {
@@ -60366,7 +59793,6 @@ struct event_trigger_data {
 	long unsigned int count;
 	int ref;
 	int flags;
-	struct event_trigger_ops *ops;
 	struct event_command *cmd_ops;
 	struct event_filter *filter;
 	char *filter_str;
@@ -60377,13 +59803,6 @@ struct event_trigger_data {
 	char *name;
 	struct list_head named_list;
 	struct event_trigger_data *named_data;
-};
-
-struct event_trigger_ops {
-	void (*trigger)(struct event_trigger_data *, struct trace_buffer *, void *, struct ring_buffer_event *);
-	int (*init)(struct event_trigger_data *);
-	void (*free)(struct event_trigger_data *);
-	int (*print)(struct seq_file *, struct event_trigger_data *);
 };
 
 struct eventfd_ctx {
@@ -60411,11 +59830,11 @@ struct eventfs_entry {
 };
 
 struct eventfs_inode {
+	struct list_head list;
 	union {
-		struct list_head list;
+		struct list_head children;
 		struct callback_head rcu;
 	};
-	struct list_head children;
 	const struct eventfs_entry *entries;
 	const char *name;
 	struct eventfs_attr *entry_attrs;
@@ -60864,9 +60283,9 @@ struct fanotify_info {
 	u8 dir_fh_totlen;
 	u8 dir2_fh_totlen;
 	u8 file_fh_totlen;
-	u8 name_len;
-	u8 name2_len;
-	u8 pad[3];
+	u8 pad;
+	u16 name_len;
+	u16 name2_len;
 	unsigned char buf[0];
 };
 
@@ -62417,7 +61836,7 @@ struct field_var {
 };
 
 struct field_var_hist {
-	struct hist_trigger_data *hist_data;
+	struct trace_event_file *file;
 	char *cmd;
 };
 
@@ -63582,17 +63001,20 @@ struct folio {
 		struct {
 			long unsigned int _flags_2;
 			long unsigned int _head_2;
+			struct list_head _deferred_list;
+		};
+		struct page __page_2;
+	};
+	union {
+		struct {
+			long unsigned int _flags_3;
+			long unsigned int _head_3;
 			void *_hugetlb_subpool;
 			void *_hugetlb_cgroup;
 			void *_hugetlb_cgroup_rsvd;
 			void *_hugetlb_hwpoison;
 		};
-		struct {
-			long unsigned int _flags_2a;
-			long unsigned int _head_2a;
-			struct list_head _deferred_list;
-		};
-		struct page __page_2;
+		struct page __page_3;
 	};
 };
 
@@ -63613,6 +63035,8 @@ struct folio_queue {
 	long unsigned int marks;
 	long unsigned int marks2;
 	long unsigned int marks3;
+	unsigned int rreq_id;
+	unsigned int debug_id;
 };
 
 struct folio_referenced_arg {
@@ -64761,9 +64185,8 @@ struct trace_iterator {
 
 struct ftrace_buffer_info {
 	struct trace_iterator iter;
-	void *spare;
+	struct buffer_data_read_page *spare;
 	unsigned int spare_cpu;
-	unsigned int spare_size;
 	unsigned int read;
 };
 
@@ -65001,11 +64424,23 @@ struct fuse_args {
 
 struct fuse_page_desc;
 
+struct fuse_folio_desc;
+
 struct fuse_args_pages {
 	struct fuse_args args;
-	struct page **pages;
-	struct fuse_page_desc *descs;
-	unsigned int num_pages;
+	union {
+		struct {
+			struct page **pages;
+			struct fuse_page_desc *descs;
+			unsigned int num_pages;
+		};
+		struct {
+			struct folio **folios;
+			struct fuse_folio_desc *folio_descs;
+			unsigned int num_folios;
+		};
+	};
+	bool uses_folios;
 };
 
 struct fuse_attr {
@@ -65186,6 +64621,7 @@ struct fuse_conn {
 	int ctl_ndents;
 	u32 scramble_key[4];
 	atomic64_t attr_version;
+	atomic64_t evict_ctr;
 	void (*release)(struct fuse_conn *);
 	struct rw_semaphore killsb;
 	struct list_head devices;
@@ -65384,6 +64820,11 @@ struct fuse_flush_in {
 	uint32_t unused;
 	uint32_t padding;
 	uint64_t lock_owner;
+};
+
+struct fuse_folio_desc {
+	unsigned int length;
+	unsigned int offset;
 };
 
 struct fuse_forget_in {
@@ -65941,7 +65382,7 @@ union futex_key {
 	struct {
 		union {
 			struct mm_struct *mm;
-			u64 __tmp;
+			u64 mm_seq;
 		};
 		long unsigned int address;
 		unsigned int offset;
@@ -68279,7 +67720,6 @@ struct hist_field {
 	struct hist_field *operands[2];
 	struct hist_trigger_data *hist_data;
 	enum hist_field_fn fn_num;
-	unsigned int ref;
 	unsigned int size;
 	unsigned int offset;
 	unsigned int is_signed;
@@ -68762,6 +68202,11 @@ union hsw_tsx_tuning {
 		u32 capacity_reads: 1;
 	};
 	u64 value;
+};
+
+struct htab_btf_record {
+	struct btf_record *record;
+	u32 key_size;
 };
 
 struct pcpu_freelist_node {
@@ -69454,8 +68899,6 @@ struct tty_bufhead {
 	int mem_limit;
 	struct tty_buffer *tail;
 };
-
-struct tty_struct;
 
 struct tty_port_operations;
 
@@ -70209,6 +69652,8 @@ struct ib_device_ops {
 	int (*modify_cq)(struct ib_cq *, u16, u16);
 	int (*destroy_cq)(struct ib_cq *, struct ib_udata *);
 	int (*resize_cq)(struct ib_cq *, int, struct ib_udata *);
+	int (*pre_destroy_cq)(struct ib_cq *);
+	void (*post_destroy_cq)(struct ib_cq *);
 	struct ib_mr * (*get_dma_mr)(struct ib_pd *, int);
 	struct ib_mr * (*reg_user_mr)(struct ib_pd *, u64, u64, u64, int, struct ib_udata *);
 	struct ib_mr * (*reg_user_mr_dmabuf)(struct ib_pd *, u64, u64, u64, int, int, struct uverbs_attr_bundle *);
@@ -71882,11 +71327,16 @@ struct if_stats_msg {
 	__u32 filter_mask;
 };
 
+struct inet6_ifaddr;
+
 struct ifa6_config {
 	const struct in6_addr *pfx;
 	unsigned int plen;
 	u8 ifa_proto;
 	const struct in6_addr *peer_pfx;
+	struct inet6_ifaddr *ifpub;
+	long unsigned int cstamp;
+	long unsigned int tstamp;
 	u32 rt_priority;
 	u32 ifa_flags;
 	u32 preferred_lft;
@@ -72733,11 +72183,14 @@ struct inet_cork_full {
 
 struct ipv6_pinfo;
 
+struct ipv6_fl_socklist;
+
 struct ip_mc_socklist;
 
 struct inet_sock {
 	struct sock sk;
 	struct ipv6_pinfo *pinet6;
+	struct ipv6_fl_socklist *ipv6_fl_list;
 	long unsigned int inet_flags;
 	__be32 inet_saddr;
 	__s16 uc_ttl;
@@ -72781,6 +72234,10 @@ struct inet_connection_sock {
 	long unsigned int icsk_timeout;
 	struct timer_list icsk_retransmit_timer;
 	struct timer_list icsk_delack_timer;
+	union {
+		struct timer_list icsk_keepalive_timer;
+		struct timer_list mptcp_tout_timer;
+	};
 	__u32 icsk_rto;
 	__u32 icsk_rto_min;
 	__u32 icsk_delack_max;
@@ -72833,7 +72290,7 @@ struct inet_connection_sock_af_ops {
 	int (*rebuild_header)(struct sock *);
 	void (*sk_rx_dst_set)(struct sock *, const struct sk_buff *);
 	int (*conn_request)(struct sock *, struct sk_buff *);
-	struct sock * (*syn_recv_sock)(const struct sock *, struct sk_buff *, struct request_sock *, struct dst_entry *, struct request_sock *, bool *);
+	struct sock * (*syn_recv_sock)(const struct sock *, struct sk_buff *, struct request_sock *, struct dst_entry *, struct request_sock *, bool *, void (*)(struct sock *, const struct sock *));
 	u16 net_header_len;
 	u16 sockaddr_len;
 	int (*setsockopt)(struct sock *, int, int, sockptr_t, unsigned int);
@@ -72911,6 +72368,7 @@ struct inetpeer_addr {
 
 struct inet_peer {
 	struct rb_node rb_node;
+	u64 hash;
 	struct inetpeer_addr daddr;
 	u32 metrics[17];
 	u32 rate_tokens;
@@ -74062,6 +73520,7 @@ struct io_cancel_data {
 	u8 opcode;
 	u32 flags;
 	int seq;
+	bool running;
 };
 
 struct io_wq_work;
@@ -74638,6 +74097,8 @@ struct io_ring_ctx {
 	struct completion ref_comp;
 	u32 iowq_limits[2];
 	struct callback_head poll_wq_task_work;
+	struct callback_head poll_wq_rcu;
+	atomic_t poll_wq_rcu_pending;
 	struct list_head defer_list;
 	struct list_head napi_list;
 	spinlock_t napi_lock;
@@ -74650,9 +74111,6 @@ struct io_ring_ctx {
 	short unsigned int n_sqe_pages;
 	struct page **ring_pages;
 	struct page **sqe_pages;
-	long: 64;
-	long: 64;
-	long: 64;
 	long: 64;
 	long: 64;
 };
@@ -74744,6 +74202,7 @@ struct io_splice {
 
 struct io_sq_data {
 	refcount_t refs;
+	refcount_t free_refs;
 	atomic_t park_pending;
 	struct mutex lock;
 	struct list_head ctx_list;
@@ -74755,7 +74214,6 @@ struct io_sq_data {
 	pid_t task_tgid;
 	u64 work_time;
 	long unsigned int state;
-	struct completion exited;
 };
 
 struct io_sq_time {
@@ -74825,6 +74283,7 @@ struct io_tctx_exit {
 	struct callback_head task_work;
 	struct completion completion;
 	struct io_ring_ctx *ctx;
+	bool in_cancel;
 };
 
 struct io_tctx_node {
@@ -75211,6 +74670,7 @@ struct io_worker {
 	struct task_struct *task;
 	struct io_wq *wq;
 	struct io_wq_work *cur_work;
+	struct io_wq_work *next_work;
 	raw_spinlock_t lock;
 	struct completion ref_done;
 	long unsigned int create_state;
@@ -75222,7 +74682,9 @@ struct io_worker {
 	};
 };
 
-typedef struct io_wq_work *free_work_fn(struct io_wq_work *);
+typedef bool put_work_fn(struct io_wq_work *, struct io_wq_work **);
+
+typedef void free_work_fn(struct io_wq_work *);
 
 typedef void io_wq_work_fn(struct io_wq_work *);
 
@@ -75238,6 +74700,7 @@ struct io_wq_acct {
 
 struct io_wq {
 	long unsigned int state;
+	put_work_fn *put_work;
 	free_work_fn *free_work;
 	io_wq_work_fn *do_work;
 	struct io_wq_hash *hash;
@@ -75258,6 +74721,7 @@ struct io_wq_data {
 	struct io_wq_hash *hash;
 	struct task_struct *task;
 	io_wq_work_fn *do_work;
+	put_work_fn *put_work;
 	free_work_fn *free_work;
 };
 
@@ -76402,6 +75866,7 @@ struct ip_sf_list {
 	unsigned char sf_gsresp;
 	unsigned char sf_oldin;
 	unsigned char sf_crcount;
+	struct callback_head rcu;
 };
 
 struct ip_sf_socklist {
@@ -76829,48 +76294,47 @@ struct ipv6_params {
 
 struct ipv6_pinfo {
 	struct in6_addr saddr;
-	struct in6_pktinfo sticky_pktinfo;
-	const struct in6_addr *daddr_cache;
-	const struct in6_addr *saddr_cache;
 	__be32 flow_label;
-	__u32 frag_size;
+	u32 dst_cookie;
+	struct ipv6_txoptions *opt;
 	s16 hop_limit;
+	u8 pmtudisc;
+	u8 tclass;
+	bool saddr_cache;
+	const struct in6_addr *daddr_cache;
 	u8 mcast_hops;
+	u32 frag_size;
 	int ucast_oif;
 	int mcast_oif;
 	union {
 		struct {
-			__u16 srcrt: 1;
-			__u16 osrcrt: 1;
-			__u16 rxinfo: 1;
-			__u16 rxoinfo: 1;
-			__u16 rxhlim: 1;
-			__u16 rxohlim: 1;
-			__u16 hopopts: 1;
-			__u16 ohopopts: 1;
-			__u16 dstopts: 1;
-			__u16 odstopts: 1;
-			__u16 rxflow: 1;
-			__u16 rxtclass: 1;
-			__u16 rxpmtu: 1;
-			__u16 rxorigdstaddr: 1;
-			__u16 recvfragsize: 1;
+			u16 srcrt: 1;
+			u16 osrcrt: 1;
+			u16 rxinfo: 1;
+			u16 rxoinfo: 1;
+			u16 rxhlim: 1;
+			u16 rxohlim: 1;
+			u16 hopopts: 1;
+			u16 ohopopts: 1;
+			u16 dstopts: 1;
+			u16 odstopts: 1;
+			u16 rxflow: 1;
+			u16 rxtclass: 1;
+			u16 rxpmtu: 1;
+			u16 rxorigdstaddr: 1;
+			u16 recvfragsize: 1;
 		} bits;
-		__u16 all;
+		u16 all;
 	} rxopt;
-	__u8 srcprefs;
-	__u8 pmtudisc;
-	__u8 min_hopcount;
-	__u8 tclass;
+	u8 srcprefs;
+	u8 min_hopcount;
 	__be32 rcv_flowinfo;
-	__u32 dst_cookie;
-	struct ipv6_mc_socklist *ipv6_mc_list;
-	struct ipv6_ac_socklist *ipv6_ac_list;
-	struct ipv6_fl_socklist *ipv6_fl_list;
-	struct ipv6_txoptions *opt;
+	struct in6_pktinfo sticky_pktinfo;
 	struct sk_buff *pktoptions;
 	struct sk_buff *rxpmtu;
 	struct inet6_cork cork;
+	struct ipv6_mc_socklist *ipv6_mc_list;
+	struct ipv6_ac_socklist *ipv6_ac_list;
 };
 
 struct ipv6_route_iter {
@@ -77408,8 +76872,7 @@ struct irqaction {
 	long unsigned int thread_mask;
 	const char *name;
 	struct proc_dir_entry *dir;
-	long: 64;
-	long: 64;
+	struct callback_head thread_dtor;
 	long: 64;
 	long: 64;
 };
@@ -77772,7 +77235,8 @@ struct join_entry {
 	u32 local_nonce;
 	u8 join_id;
 	u8 local_id;
-	u8 backup;
+	u8 backup: 1;
+	u8 request_bkup: 1;
 	u8 valid;
 };
 
@@ -78372,6 +77836,8 @@ struct keyring_index_key {
 	struct key_type *type;
 	struct key_tag *domain_tag;
 	const char *description;
+	u64 type_id;
+	u64 domain_id;
 };
 
 union key_payload {
@@ -78413,6 +77879,8 @@ struct key {
 			struct key_type *type;
 			struct key_tag *domain_tag;
 			char *description;
+			u64 type_id;
+			u64 domain_id;
 		};
 	};
 	union {
@@ -78466,6 +77934,7 @@ struct key_security_struct {
 
 struct key_tag {
 	struct callback_head rcu;
+	atomic64_t index_id;
 	refcount_t usage;
 	bool removed;
 };
@@ -78492,6 +77961,7 @@ struct key_type {
 	int (*asym_query)(const struct kernel_pkey_params *, struct kernel_pkey_query *);
 	int (*asym_eds_op)(struct kernel_pkey_params *, const void *, void *);
 	int (*asym_verify_signature)(struct kernel_pkey_params *, const void *, const void *);
+	atomic64_t index_id;
 	struct list_head link;
 	struct lock_class_key lock_class;
 };
@@ -78939,6 +78409,7 @@ struct kmem_cache_node;
 
 struct kmem_cache {
 	struct kmem_cache_cpu *cpu_slab;
+	struct lock_class_key lock_key;
 	slab_flags_t flags;
 	long unsigned int min_partial;
 	unsigned int size;
@@ -79175,6 +78646,7 @@ struct kprobe_blacklist_entry {
 	struct list_head list;
 	long unsigned int start_addr;
 	long unsigned int end_addr;
+	struct callback_head rcu;
 };
 
 struct prev_kprobe {
@@ -79638,7 +79110,7 @@ struct kvm_arch {
 	bool has_private_mem;
 	bool has_protected_state;
 	bool pre_fault_allowed;
-	struct hlist_head mmu_page_hash[4096];
+	struct hlist_head *mmu_page_hash;
 	struct list_head active_mmu_pages;
 	struct list_head zapped_obsolete_pages;
 	struct list_head possible_nx_huge_pages;
@@ -80033,7 +79505,7 @@ struct kvm_mmu {
 	long unsigned int (*get_guest_pgd)(struct kvm_vcpu *);
 	u64 (*get_pdptr)(struct kvm_vcpu *, int);
 	int (*page_fault)(struct kvm_vcpu *, struct kvm_page_fault *);
-	void (*inject_page_fault)(struct kvm_vcpu *, struct x86_exception *);
+	void (*inject_page_fault)(struct kvm_vcpu *, struct x86_exception *, bool);
 	gpa_t (*gva_to_gpa)(struct kvm_vcpu *, struct kvm_mmu *, gpa_t, u64, struct x86_exception *);
 	int (*sync_spte)(struct kvm_vcpu *, struct kvm_mmu_page *, int);
 	struct kvm_mmu_root_info root;
@@ -80983,6 +80455,7 @@ struct kvm_x86_ops {
 	int (*nmi_allowed)(struct kvm_vcpu *, bool);
 	bool (*get_nmi_mask)(struct kvm_vcpu *);
 	void (*set_nmi_mask)(struct kvm_vcpu *, bool);
+	void (*clear_hlt)(struct kvm_vcpu *);
 	bool (*is_vnmi_pending)(struct kvm_vcpu *);
 	bool (*set_vnmi_pending)(struct kvm_vcpu *);
 	void (*enable_nmi_window)(struct kvm_vcpu *);
@@ -81261,6 +80734,7 @@ struct lb_env {
 	int src_cpu;
 	int dst_cpu;
 	struct rq *dst_rq;
+	bool dst_core_idle;
 	struct cpumask *dst_grpmask;
 	int new_dst_cpu;
 	enum cpu_idle_type idle;
@@ -81424,7 +80898,7 @@ struct legacy_pic {
 };
 
 struct level_datum {
-	struct mls_level *level;
+	struct mls_level level;
 	unsigned char isalias;
 };
 
@@ -82952,6 +82426,7 @@ struct mbox_chan {
 	unsigned int txdone_method;
 	struct mbox_client *cl;
 	struct completion tx_complete;
+	int tx_status;
 	void *active_req;
 	unsigned int msg_count;
 	unsigned int msg_free;
@@ -83296,7 +82771,7 @@ struct mem_cgroup {
 	struct memcg_vmstats *vmstats;
 	atomic_long_t memory_events[9];
 	atomic_long_t memory_events_local[9];
-	long unsigned int socket_pressure;
+	u64 socket_pressure;
 	int kmemcg_id;
 	struct obj_cgroup *objcg;
 	struct obj_cgroup *orig_objcg;
@@ -83561,8 +83036,8 @@ struct memory_group;
 
 struct memory_block {
 	long unsigned int start_section_nr;
-	long unsigned int state;
-	int online_type;
+	enum memory_block_state state;
+	enum mmop online_type;
 	int nid;
 	struct zone *zone;
 	struct device dev;
@@ -84262,6 +83737,7 @@ struct mm_struct {
 		struct rw_semaphore mmap_lock;
 		struct list_head mmlist;
 		seqcount_t mm_lock_seq;
+		atomic64_t futex_unique_id;
 		long unsigned int hiwater_rss;
 		long unsigned int hiwater_vm;
 		long unsigned int total_vm;
@@ -84314,7 +83790,6 @@ struct mm_struct {
 		} lru_gen;
 		long: 64;
 		long: 64;
-		long: 64;
 	};
 	long unsigned int cpu_bitmap[0];
 };
@@ -84361,6 +83836,7 @@ struct mmap_arg_struct32 {
 struct mmap_unlock_irq_work {
 	struct irq_work irq_work;
 	struct mm_struct *mm;
+	atomic_t active;
 };
 
 struct mminit_pfnnid_cache {
@@ -85139,7 +84615,7 @@ struct mptcp_full_info {
 };
 
 struct mptcp_mib {
-	long unsigned int mibs[71];
+	long unsigned int mibs[76];
 };
 
 struct mptcp_rm_list {
@@ -85250,7 +84726,7 @@ struct mptcp_pernet {
 
 struct mptcp_sock;
 
-struct mptcp_pm_add_entry {
+struct mptcp_pm_add_addr {
 	struct list_head list;
 	struct mptcp_addr_info addr;
 	u8 retrans_times;
@@ -85470,13 +84946,14 @@ struct mptcp_subflow_context {
 			u32 stale: 1;
 			u32 valid_csum_seen: 1;
 			u32 is_mptfo: 1;
-			u32 close_event_done: 1;
 			u32 mpc_drop: 1;
+			u32 resetting: 1;
 			u32 __unused: 8;
 			bool data_avail;
 			bool scheduled;
 			bool pm_listener;
 			bool fully_established;
+			bool close_event_done;
 			u32 remote_nonce;
 			u64 thmac;
 			u32 local_nonce;
@@ -85532,13 +85009,14 @@ struct mptcp_subflow_context {
 			u32 stale: 1;
 			u32 valid_csum_seen: 1;
 			u32 is_mptfo: 1;
-			u32 close_event_done: 1;
 			u32 mpc_drop: 1;
+			u32 resetting: 1;
 			u32 __unused: 8;
 			bool data_avail;
 			bool scheduled;
 			bool pm_listener;
 			bool fully_established;
+			bool close_event_done;
 			u32 remote_nonce;
 			u64 thmac;
 			u32 local_nonce;
@@ -86337,6 +85815,8 @@ struct nat_keepalive {
 };
 
 struct nat_keepalive_work_ctx {
+	struct xfrm_state *batch[16];
+	unsigned int nr;
 	time64_t next_run;
 	time64_t now;
 };
@@ -87177,11 +86657,19 @@ struct netns_ipvs;
 
 struct mpls_route;
 
+struct seqcount_mutex {
+	seqcount_t seqcount;
+};
+
+typedef struct seqcount_mutex seqcount_mutex_t;
+
 struct netns_mpls {
 	int ip_ttl_propagate;
 	int default_ttl;
 	size_t platform_labels;
 	struct mpls_route **platform_label;
+	struct mutex platform_mutex;
+	seqcount_mutex_t platform_label_seq;
 	struct ctl_table_header *ctl;
 };
 
@@ -87304,6 +86792,9 @@ struct net {
 	long: 64;
 	long: 64;
 	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
 };
 
 struct rtable {
@@ -87371,7 +86862,6 @@ struct net_bridge_vlan_group;
 struct net_bridge {
 	spinlock_t lock;
 	spinlock_t hash_lock;
-	struct hlist_head frame_type_list;
 	struct net_device *dev;
 	long unsigned int options;
 	__be16 vlan_proto;
@@ -87860,6 +87350,8 @@ struct net_device {
 	struct hlist_head qdisc_hash[16];
 	struct timer_list watchdog_timer;
 	int watchdog_timeo;
+	spinlock_t watchdog_lock;
+	bool watchdog_ref_held;
 	u32 proto_down_reason;
 	struct list_head todo_list;
 	int *pcpu_refcnt;
@@ -87898,7 +87390,7 @@ struct net_device {
 	bool threaded;
 	long unsigned int see_all_hwtstamp_requests: 1;
 	long unsigned int change_proto_down: 1;
-	long unsigned int netns_local: 1;
+	long unsigned int netns_immutable: 1;
 	long unsigned int fcoe_mtu: 1;
 	struct list_head net_notifier_list;
 	const struct macsec_ops *macsec_ops;
@@ -87915,7 +87407,6 @@ struct net_device {
 	struct dpll_pin *dpll_pin;
 	struct hlist_head page_pools;
 	struct dim_irq_moder *irq_moder;
-	long: 64;
 	u8 priv[0];
 };
 
@@ -88729,7 +88220,7 @@ struct netlink_callback {
 };
 
 struct netlink_compare_arg {
-	possible_net_t pnet;
+	u64 net_cookie;
 	u32 portid;
 };
 
@@ -89133,7 +88624,7 @@ struct nf_conntrack_expect {
 	struct nf_conntrack_helper *helper;
 	struct nf_conntrack_helper *assign_helper;
 	struct nf_conn *master;
-	struct timer_list timeout;
+	u32 timeout;
 	union nf_inet_addr saved_addr;
 	union nf_conntrack_man_proto saved_proto;
 	enum ip_conntrack_dir dir;
@@ -90958,19 +90449,12 @@ struct ocontext {
 		} ibendport;
 	} u;
 	union {
-		u32 sclass;
+		u16 sclass;
 		u32 behavior;
 	} v;
 	struct context___2 context[2];
 	u32 sid[2];
 	struct ocontext *next;
-};
-
-struct of_dev_auxdata {
-	char *compatible;
-	resource_size_t phys_addr;
-	char *name;
-	void *platform_data;
 };
 
 struct of_device_id {
@@ -91517,7 +91001,24 @@ struct packet_mreq_max {
 	unsigned char mr_address[32];
 };
 
-struct pgv;
+struct pgv {
+	char *buffer;
+};
+
+struct packet_pg_vec_free;
+
+struct packet_pg_vec {
+	struct packet_pg_vec_free *deferred;
+	unsigned int order;
+	unsigned int len;
+	struct pgv pg_vec[0];
+};
+
+struct packet_pg_vec_free {
+	struct delayed_work work;
+	struct sock *sk;
+	struct packet_pg_vec *vec;
+};
 
 struct tpacket_kbdq_core {
 	struct pgv *pkbdq;
@@ -91526,7 +91027,7 @@ struct tpacket_kbdq_core {
 	unsigned char reset_pending_on_curr_blk;
 	unsigned char delete_blk_timer;
 	short unsigned int kactive_blk_num;
-	short unsigned int blk_sizeof_priv;
+	unsigned int blk_sizeof_priv;
 	short unsigned int last_kactive_blk_num;
 	char *pkblk_start;
 	char *pkblk_end;
@@ -91636,6 +91137,12 @@ struct packet_sock {
 	unsigned int tp_tstamp;
 	struct completion skb_completion;
 	struct net_device *cached_dev;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
 	long: 64;
 	struct packet_type prot_hook;
 	long: 64;
@@ -91819,6 +91326,7 @@ struct page_pool {
 	bool has_init_callback: 1;
 	bool dma_map: 1;
 	bool dma_sync: 1;
+	bool dma_sync_for_cpu: 1;
 	long: 0;
 	__u8 __cacheline_group_begin__frag[0];
 	long int frag_users;
@@ -92404,6 +91912,8 @@ struct pci_dev {
 	unsigned int d3cold_delay;
 	u16 l1ss;
 	struct pcie_link_state *link_state;
+	unsigned int aspm_l0s_support: 1;
+	unsigned int aspm_l1_support: 1;
 	unsigned int ltr_path: 1;
 	unsigned int pasid_no_tlp: 1;
 	unsigned int eetlp_prefix_path: 1;
@@ -92643,6 +92153,8 @@ struct pci_host_bridge {
 	u8 (*swizzle_irq)(struct pci_dev *, u8 *);
 	int (*map_irq)(const struct pci_dev *, u8, u8);
 	void (*release_fn)(struct pci_host_bridge *);
+	int (*enable_device)(struct pci_host_bridge *, struct pci_dev *);
+	void (*disable_device)(struct pci_host_bridge *, struct pci_dev *);
 	void *release_data;
 	unsigned int ignore_reset_delay: 1;
 	unsigned int no_ext_tags: 1;
@@ -92658,6 +92170,12 @@ struct pci_host_bridge {
 	unsigned int size_windows: 1;
 	unsigned int msi_domain: 1;
 	resource_size_t (*align_resource)(struct pci_dev *, const struct resource *, resource_size_t, resource_size_t, resource_size_t);
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
 	long: 64;
 	long unsigned int private[0];
 };
@@ -92789,7 +92307,8 @@ struct pci_slot {
 	struct pci_bus *bus;
 	struct list_head list;
 	struct hotplug_slot *hotplug;
-	unsigned char number;
+	u16 number;
+	unsigned int per_func_slot: 1;
 	struct kobject kobj;
 };
 
@@ -93132,7 +92651,9 @@ struct pe_hdr {
 };
 
 struct pebs_basic {
-	u64 format_size;
+	u64 format_group: 32;
+	u64 retire_latency: 16;
+	u64 format_size: 16;
 	u64 ip;
 	u64 applicable_counters;
 	u64 tsc;
@@ -93162,7 +92683,15 @@ struct pebs_gprs {
 struct pebs_meminfo {
 	u64 address;
 	u64 aux;
-	u64 latency;
+	union {
+		u64 mem_latency;
+		struct {
+			u64 instr_latency: 16;
+			u64 pad2: 16;
+			u64 cache_latency: 16;
+			u64 pad3: 16;
+		};
+	};
 	u64 tsx_tuning;
 };
 
@@ -93452,7 +92981,7 @@ union perf_capabilities {
 		u64 perf_metrics: 1;
 		u64 pebs_output_pt_available: 1;
 		u64 pebs_timing_info: 1;
-		u64 anythread_deprecated: 1;
+		u64 __reserved: 1;
 	};
 	u64 capabilities;
 };
@@ -93490,6 +93019,7 @@ struct perf_comm_event {
 		u32 pid;
 		u32 tid;
 	} event_id;
+	bool exec;
 };
 
 struct perf_event_groups {
@@ -93966,6 +93496,8 @@ struct perf_switch_event {
 		u32 next_prev_pid;
 		u32 next_prev_tid;
 	} event_id;
+	bool sched_in;
+	bool preempt;
 };
 
 struct perf_task_event {
@@ -93979,12 +93511,14 @@ struct perf_task_event {
 		u32 ptid;
 		u64 time;
 	} event_id;
+	int new;
 };
 
 struct perf_text_poke_event {
 	const void *old_bytes;
 	const void *new_bytes;
-	size_t pad;
+	u16 tot;
+	u16 pad;
 	u16 old_len;
 	u16 new_len;
 	struct {
@@ -94009,6 +93543,7 @@ struct pernet_operations {
 	void (*pre_exit)(struct net *);
 	void (*exit)(struct net *);
 	void (*exit_batch)(struct list_head *);
+	void (*exit_rtnl)(struct net *, struct list_head *);
 	void (*exit_batch_rtnl)(struct list_head *, struct list_head *);
 	unsigned int * const id;
 	const size_t size;
@@ -94035,7 +93570,12 @@ struct pfifo_fast_priv {
 struct ptdump_range;
 
 struct ptdump_state {
-	void (*note_page)(struct ptdump_state *, long unsigned int, int, u64);
+	void (*note_page_pte)(struct ptdump_state *, long unsigned int, pte_t);
+	void (*note_page_pmd)(struct ptdump_state *, long unsigned int, pmd_t);
+	void (*note_page_pud)(struct ptdump_state *, long unsigned int, pud_t);
+	void (*note_page_p4d)(struct ptdump_state *, long unsigned int, p4d_t);
+	void (*note_page_pgd)(struct ptdump_state *, long unsigned int, pgd_t);
+	void (*note_page_flush)(struct ptdump_state *);
 	void (*effective_prot)(struct ptdump_state *, int, u64);
 	const struct ptdump_range *range;
 };
@@ -94174,10 +93714,6 @@ struct pglist_data {
 	struct memory_failure_stats mf_stats;
 	long: 64;
 	long: 64;
-};
-
-struct pgv {
-	char *buffer;
 };
 
 struct phc_vclocks_reply_data {
@@ -95445,9 +94981,11 @@ struct pnp_resource {
 	struct resource res;
 };
 
+struct policy_file;
+
 struct policy_data {
 	struct policydb *p;
-	void *fp;
+	struct policy_file *fp;
 };
 
 struct policy_dbs_info {
@@ -95462,6 +95000,7 @@ struct policy_dbs_info {
 	struct list_head list;
 	unsigned int rate_mult;
 	unsigned int idle_periods;
+	unsigned int max_sample_load;
 	bool is_shared;
 	bool work_in_progress;
 };
@@ -95816,7 +95355,6 @@ struct power_supply {
 	size_t num_supplicants;
 	char **supplied_from;
 	size_t num_supplies;
-	struct device_node *of_node;
 	void *drv_data;
 	struct device dev;
 	struct work_struct changed_work;
@@ -95905,6 +95443,7 @@ struct power_supply_config {
 	const struct attribute_group **attr_grp;
 	char **supplied_to;
 	size_t num_supplicants;
+	bool no_wakeup_source;
 };
 
 union power_supply_propval;
@@ -96765,6 +96304,10 @@ typedef int (*sk_read_actor_t)(read_descriptor_t *, struct sk_buff *, unsigned i
 
 typedef int (*skb_read_actor_t)(struct sock *, struct sk_buff *);
 
+struct sockopt;
+
+typedef struct sockopt sockopt_t;
+
 struct proto_ops {
 	int family;
 	struct module *owner;
@@ -96782,6 +96325,7 @@ struct proto_ops {
 	int (*shutdown)(struct socket *, int);
 	int (*setsockopt)(struct socket *, int, int, sockptr_t, unsigned int);
 	int (*getsockopt)(struct socket *, int, int, char *, int *);
+	int (*getsockopt_iter)(struct socket *, int, int, sockopt_t *);
 	void (*show_fdinfo)(struct seq_file *, struct socket *);
 	int (*sendmsg)(struct socket *, struct msghdr *, size_t);
 	int (*recvmsg)(struct socket *, struct msghdr *, size_t, int);
@@ -97032,6 +96576,11 @@ struct psy_am_i_supplied_data {
 	unsigned int count;
 };
 
+struct psy_for_each_psy_cb_data {
+	int (*fn)(struct power_supply *, void *);
+	void *data;
+};
+
 struct psy_get_supplier_prop_data {
 	struct power_supply *psy;
 	enum power_supply_property psp;
@@ -97054,6 +96603,8 @@ struct pt {
 	struct pt_filters filters;
 	int handle_nmi;
 	int vmx_on;
+	int pause_allowed;
+	int resume_allowed;
 	u64 output_base;
 	u64 output_mask;
 };
@@ -97852,7 +97403,7 @@ struct rand_data {
 struct range_trans {
 	u32 source_type;
 	u32 target_type;
-	u32 target_class;
+	u16 target_class;
 };
 
 struct rank_info {
@@ -98725,6 +98276,7 @@ struct regcache_ops {
 	enum regcache_type type;
 	int (*init)(struct regmap *);
 	int (*exit)(struct regmap *);
+	int (*populate)(struct regmap *);
 	void (*debugfs_init)(struct regmap *);
 	int (*read)(struct regmap *, unsigned int, unsigned int *);
 	int (*write)(struct regmap *, unsigned int, unsigned int);
@@ -99572,7 +99124,7 @@ struct request_key_auth {
 	const struct cred *cred;
 	void *callout_info;
 	size_t callout_len;
-	pid_t pid;
+	struct pid *pid;
 	char op[8];
 };
 
@@ -99927,7 +99479,7 @@ struct ring_buffer_per_cpu {
 	raw_spinlock_t reader_lock;
 	arch_spinlock_t lock;
 	struct lock_class_key lock_key;
-	struct buffer_data_page *free_page;
+	struct buffer_data_read_page free_page;
 	long unsigned int nr_pages;
 	unsigned int current_context;
 	struct list_head *pages;
@@ -100089,7 +99641,7 @@ struct role_trans_datum {
 struct role_trans_key {
 	u32 role;
 	u32 type;
-	u32 tclass;
+	u16 tclass;
 };
 
 struct root_device {
@@ -100667,7 +100219,10 @@ struct rq {
 	struct list_head leaf_cfs_rq_list;
 	struct list_head *tmp_alone_branch;
 	long unsigned int nr_uninterruptible;
-	struct task_struct *curr;
+	union {
+		struct task_struct *donor;
+		struct task_struct *curr;
+	};
 	struct sched_dl_entity *dl_server;
 	struct task_struct *idle;
 	struct task_struct *stop;
@@ -103066,6 +102621,11 @@ struct seccomp_notif_sizes {
 	__u16 seccomp_data;
 };
 
+struct secretmem_inode_state {
+	struct user_struct *user;
+	atomic_long_t nr_pages_accounted;
+};
+
 struct secrets_os_area {
 	u32 msg_seqno_0;
 	u32 msg_seqno_1;
@@ -103360,7 +102920,7 @@ union security_list_options {
 	int (*bpf_token_cmd)(const struct bpf_token *, enum bpf_cmd);
 	int (*bpf_token_capable)(const struct bpf_token *, int);
 	int (*locked_down)(enum lockdown_reason);
-	int (*perf_event_open)(struct perf_event_attr *, int);
+	int (*perf_event_open)(int);
 	int (*perf_event_alloc)(struct perf_event *);
 	int (*perf_event_read)(struct perf_event *);
 	int (*perf_event_write)(struct perf_event *);
@@ -103544,7 +103104,6 @@ struct selinux_fs_info {
 	int *bool_pending_values;
 	struct dentry *class_dir;
 	long unsigned int last_class_ino;
-	bool policy_opened;
 	struct dentry *policycap_dir;
 	long unsigned int last_ino;
 	struct super_block *sb;
@@ -105289,11 +104848,11 @@ struct strp_callbacks {
 
 struct strparser {
 	struct sock *sk;
-	u32 stopped: 1;
-	u32 paused: 1;
-	u32 aborted: 1;
-	u32 interrupted: 1;
-	u32 unrecov_intr: 1;
+	u8 stopped;
+	u8 paused;
+	u8 aborted;
+	u8 interrupted;
+	u8 unrecov_intr;
 	struct sk_buff **skb_nextp;
 	struct sk_buff *skb_head;
 	unsigned int need_bytes;
@@ -105411,6 +104970,7 @@ struct skb_gso_cb {
 	int encap_level;
 	__wsum csum;
 	__u16 csum_start;
+	u8 recursion_counter;
 };
 
 struct skb_seq_state {
@@ -105973,6 +105533,12 @@ struct sockmap_link {
 	struct bpf_link link;
 	struct bpf_map *map;
 	enum bpf_attach_type attach_type;
+};
+
+struct sockopt {
+	struct iov_iter iter_in;
+	struct iov_iter iter_out;
+	int optlen;
 };
 
 struct softirq_action {
@@ -106552,6 +106118,16 @@ struct stack_record {
 			long unsigned int rcu_state;
 		};
 	};
+};
+
+struct stackid {
+	struct stack_map_bucket *bucket;
+	u64 *ips;
+	u32 nr;
+	u32 len;
+	u32 hash;
+	u32 id;
+	bool hash_matches;
 };
 
 struct stacktrace_cookie {
@@ -107211,7 +106787,7 @@ struct svc_rqst {
 	struct xdr_buf rq_arg;
 	struct xdr_stream rq_arg_stream;
 	struct xdr_stream rq_res_stream;
-	struct page *rq_scratch_page;
+	struct folio *rq_scratch_folio;
 	struct xdr_buf rq_res;
 	struct page *rq_pages[260];
 	struct page **rq_respages;
@@ -107260,6 +106836,7 @@ struct svc_serv {
 	unsigned int sv_max_payload;
 	unsigned int sv_max_mesg;
 	unsigned int sv_xdrsize;
+	atomic_t sv_rpcb_failures;
 	struct list_head sv_permsocks;
 	struct list_head sv_tempsocks;
 	int sv_tmpcnt;
@@ -108342,11 +107919,18 @@ struct syscon_platform_data {
 	const char *label;
 };
 
-struct syscore_ops {
+struct syscore_ops;
+
+struct syscore {
 	struct list_head node;
-	int (*suspend)(void);
-	void (*resume)(void);
-	void (*shutdown)(void);
+	const struct syscore_ops *ops;
+	void *data;
+};
+
+struct syscore_ops {
+	int (*suspend)(void *);
+	void (*resume)(void *);
+	void (*shutdown)(void *);
 };
 
 struct sysctl_alias {
@@ -109600,12 +109184,6 @@ struct tcp_sock {
 	u8 recvmsg_inq: 1;
 	__u8 __cacheline_group_end__tcp_sock_read_rx[0];
 	long: 64;
-	long: 64;
-	long: 64;
-	long: 64;
-	long: 64;
-	long: 64;
-	long: 64;
 	__u8 __cacheline_group_begin__tcp_sock_write_tx[0];
 	u32 segs_out;
 	u32 data_segs_out;
@@ -109748,6 +109326,8 @@ struct tcp_sock {
 struct tcp6_sock {
 	struct tcp_sock tcp;
 	struct ipv6_pinfo inet6;
+	long: 64;
+	long: 64;
 	long: 64;
 	long: 64;
 	long: 64;
@@ -110049,6 +109629,7 @@ struct tcp_skb_cb {
 	__u32 seq;
 	__u32 end_seq;
 	union {
+		u32 tcp_tw_isn;
 		struct {
 			u16 tcp_gso_segs;
 			u16 tcp_gso_size;
@@ -111675,6 +111256,12 @@ struct tpacket_rollover_stats {
 	__u64 tp_failed;
 };
 
+struct tpacket_uarg {
+	struct ubuf_info ubuf;
+	struct packet_sock *po;
+	void *ph;
+};
+
 union tpacket_uhdr {
 	struct tpacket_hdr *h1;
 	struct tpacket2_hdr *h2;
@@ -112025,7 +111612,6 @@ struct trace_bprintk_fmt {
 
 struct trace_buffer {
 	unsigned int flags;
-	int cpus;
 	atomic_t record_disabled;
 	atomic_t resizing;
 	cpumask_var_t cpumask;
@@ -112041,7 +111627,6 @@ struct trace_buffer {
 	struct notifier_block flush_nb;
 	long int last_text_delta;
 	long int last_data_delta;
-	unsigned int subbuf_size;
 	unsigned int subbuf_order;
 	unsigned int max_data_size;
 };
@@ -115066,7 +114651,7 @@ struct trace_event_raw_hwmon_attr_class {
 	struct trace_entry ent;
 	int index;
 	u32 __data_loc_attr_name;
-	long int val;
+	long long int val;
 	char __data[0];
 };
 
@@ -118555,6 +118140,7 @@ struct trace_option_dentry {
 struct trace_options {
 	struct tracer *tracer;
 	struct trace_option_dentry *topts;
+	int nr_topts;
 };
 
 union upper_chunk;
@@ -118586,6 +118172,8 @@ struct trace_probe_event {
 	struct trace_event_call call;
 	struct list_head files;
 	struct list_head probes;
+	char **field_strings;
+	int nr_field_strings;
 	struct trace_uprobe_filter filter[0];
 };
 
@@ -119106,6 +118694,7 @@ struct tty_struct {
 	struct fasync_struct *fasync;
 	wait_queue_head_t write_wait;
 	wait_queue_head_t read_wait;
+	wait_queue_head_t break_wait;
 	struct work_struct hangup_work;
 	void *disc_data;
 	void *driver_data;
@@ -119337,7 +118926,6 @@ struct udp_sock {
 	int (*gro_complete)(struct sock *, struct sk_buff *, int);
 	long: 64;
 	long: 64;
-	long: 64;
 	struct sk_buff_head reader_queue;
 	int forward_deficit;
 	int forward_threshold;
@@ -119350,6 +118938,8 @@ struct udp_sock {
 struct udp6_sock {
 	struct udp_sock udp;
 	struct ipv6_pinfo inet6;
+	long: 64;
+	long: 64;
 	long: 64;
 	long: 64;
 	long: 64;
@@ -119571,6 +119161,7 @@ struct unicode_map {
 	unsigned int version;
 	const struct utf8data *ntab[2];
 	const struct utf8data_table *tables;
+	struct callback_head rcu;
 };
 
 struct unipair;
@@ -120351,6 +119942,7 @@ struct user_struct {
 	struct hlist_node uidhash_node;
 	kuid_t uid;
 	atomic_long_t locked_vm;
+	atomic_long_t perf_mlock;
 	struct ratelimit_state ratelimit;
 };
 
@@ -121499,6 +121091,7 @@ struct vma_merge_struct {
 	enum vma_merge_flags merge_flags;
 	enum vma_merge_state state;
 	bool give_up_on_oom: 1;
+	bool skip_vma_uprobe: 1;
 };
 
 struct vma_munmap_struct {
@@ -121539,6 +121132,7 @@ struct vma_prepare {
 	struct vm_area_struct *insert;
 	struct vm_area_struct *remove;
 	struct vm_area_struct *remove2;
+	bool skip_vma_uprobe: 1;
 };
 
 struct vmap_area {
@@ -121610,8 +121204,8 @@ struct vmcore_cb {
 struct vmemmap_remap_walk {
 	void (*remap_pte)(pte_t *, long unsigned int, struct vmemmap_remap_walk *);
 	long unsigned int nr_walked;
-	struct page *reuse_page;
-	long unsigned int reuse_addr;
+	struct page *vmemmap_head;
+	struct page *vmemmap_tail;
 	struct list_head *vmemmap_pages;
 	long unsigned int flags;
 };
@@ -122185,7 +121779,7 @@ struct wireless_dev {
 	struct cfg80211_cached_keys *connect_keys;
 	enum ieee80211_bss_type conn_bss_type;
 	u32 conn_owner_nlportid;
-	struct work_struct disconnect_wk;
+	struct wiphy_work disconnect_wk;
 	u8 disconnect_bssid[6];
 	struct list_head event_list;
 	spinlock_t event_lock;
@@ -122261,6 +121855,7 @@ struct wireless_dev {
 		unsigned int cac_time_ms;
 	} links[15];
 	u16 valid_links;
+	u32 radio_mask;
 };
 
 struct wol_reply_data {
@@ -122910,7 +122505,7 @@ struct x86_pmu {
 	void (*cpu_dying)(int);
 	void (*cpu_dead)(int);
 	void (*check_microcode)(void);
-	void (*sched_task)(struct perf_event_pmu_context *, bool);
+	void (*sched_task)(struct perf_event_pmu_context *, struct task_struct *, bool);
 	u64 intel_ctrl;
 	union perf_capabilities intel_cap;
 	unsigned int bts: 1;
@@ -123142,7 +122737,6 @@ struct xdp_buff_xsk {
 	dma_addr_t dma;
 	dma_addr_t frame_dma;
 	struct xsk_buff_pool *pool;
-	u64 orig_addr;
 	struct list_head list_node;
 };
 
@@ -123335,11 +122929,19 @@ struct xdp_sock {
 	u64 rx_dropped;
 	u64 rx_queue_full;
 	struct sk_buff *skb;
+	bool drain_cont;
 	struct list_head map_list;
 	spinlock_t map_list_lock;
 	struct mutex mutex;
 	struct xsk_queue *fq_tmp;
 	struct xsk_queue *cq_tmp;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
+	long: 64;
 };
 
 struct xdp_statistics {
@@ -125005,6 +124607,9 @@ struct xsk_buff_pool {
 	u32 chunk_size;
 	u32 chunk_shift;
 	u32 frame_len;
+	u32 tx_descs_nentries;
+	u32 reclaim_descs;
+	u32 tx_zc_pending_descs;
 	u8 tx_metadata_len;
 	u8 cached_need_wakeup;
 	bool uses_need_wakeup;
@@ -125013,7 +124618,6 @@ struct xsk_buff_pool {
 	void *addrs;
 	spinlock_t cq_lock;
 	struct xdp_buff_xsk *free_heads[0];
-	long: 64;
 	long: 64;
 };
 
@@ -125054,6 +124658,12 @@ struct xsk_queue {
 	u64 invalid_descs;
 	u64 queue_empty_descs;
 	size_t ring_vmalloc_size;
+};
+
+struct xsk_tx_batch {
+	u32 tx_descs;
+	u32 reclaim_descs;
+	bool budget_limited;
 };
 
 struct xsk_tx_metadata {
@@ -126388,11 +125998,11 @@ typedef void (*btf_trace_hrtimer_init)(void *, struct hrtimer *, clockid_t, enum
 
 typedef void (*btf_trace_hrtimer_start)(void *, struct hrtimer *, enum hrtimer_mode, bool);
 
-typedef void (*btf_trace_hwmon_attr_show)(void *, int, const char *, long int);
+typedef void (*btf_trace_hwmon_attr_show)(void *, int, const char *, long long int);
 
 typedef void (*btf_trace_hwmon_attr_show_string)(void *, int, const char *, const char *);
 
-typedef void (*btf_trace_hwmon_attr_store)(void *, int, const char *, long int);
+typedef void (*btf_trace_hwmon_attr_store)(void *, int, const char *, long long int);
 
 typedef void (*btf_trace_hyperv_mmu_flush_tlb_multi)(void *, const struct cpumask *, const struct flush_tlb_info *);
 
@@ -126658,9 +126268,9 @@ typedef void (*btf_trace_mm_filemap_get_pages)(void *, struct address_space *, l
 
 typedef void (*btf_trace_mm_filemap_map_pages)(void *, struct address_space *, long unsigned int, long unsigned int);
 
-typedef void (*btf_trace_mm_khugepaged_collapse_file)(void *, struct mm_struct *, struct folio *, long unsigned int, long unsigned int, bool, struct file *, int, int);
+typedef void (*btf_trace_mm_khugepaged_collapse_file)(void *, struct mm_struct *, long unsigned int, long unsigned int, long unsigned int, bool, struct file *, int, int);
 
-typedef void (*btf_trace_mm_khugepaged_scan_file)(void *, struct mm_struct *, struct folio *, struct file *, int, int, int);
+typedef void (*btf_trace_mm_khugepaged_scan_file)(void *, struct mm_struct *, long unsigned int, struct file *, int, int, int);
 
 typedef void (*btf_trace_mm_khugepaged_scan_pmd)(void *, struct mm_struct *, struct page *, bool, int, int, int, int);
 

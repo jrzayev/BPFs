@@ -45,6 +45,7 @@ Most tools are small on purpose: a hook or two, a map, and some code to print th
 | Tool | What it does | Built with |
 |------|--------------|------------|
 | [numafaults](numafaults) | Local vs remote NUMA faults and locality % per process | BCC |
+| [pftop](pftop) | Top processes by user-space page faults, with write faults counted separately | Go |
 
 ### TCP
 
