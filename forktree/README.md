@@ -12,20 +12,23 @@ A live process tree with history: every process that was forked while the tool r
 - Nodes live in an **arena map** (`BPF_MAP_TYPE_ARENA`). Each node has `parent`, `children` and `next_sibling` pointers. A new child is pushed to the front of its parent's list with `cmpxchg`, so two CPUs forking children of the same parent don't lose one.
 - A `HASH` map `tgid → node` finds a process's node. The entry is deleted on exit, since PIDs get reused.
 - `SEC("syscall") init`, run once from Go with `BPF_PROG_RUN`, allocates a pool of nodes and the root. Hooks take nodes from the pool with one atomic increment.
-- Go mmaps the arena at `map_extra` and walks the tree from the root. A pointer turns into an offset with `uint32(ptr) - uint32(base)`: inside an arena only the low 32 bits differ between user and kernel addresses.
+- Go maps the arena with `objs.Arena.Memory()` and walks the tree from the root. A pointer turns into an offset with `uint32(ptr) - uint32(base)` (inside an arena only the low 32 bits differ between user and kernel addresses), and each node is read with `ReadAt` at that offset.
 
 ## Building
 
 Mostly the standard bpf2go flow (see the [main README](../README.md#gobpf2go-tools)), with a few extra requirements:
 
 - **clang 19+**, for `__arena` pointers.
-- **cilium/ebpf from `main`** until a release after v0.22.0. v0.22.0 corrupts the `addr_space_cast` instruction when it marshals programs, and the verifier rejects it with `BPF_MOV uses reserved fields`. Fixed upstream in cilium/ebpf#2113.
+- **cilium/ebpf with two fixes:**
+  - `addr_space_cast` marshaling, fixed in cilium/ebpf#2113 (in `main`, not in v0.22.0). Without it the verifier rejects the programs with `BPF_MOV uses reserved fields`.
+  - `Memory()` for arenas created with `map_extra`, proposed in [cilium/ebpf#2170](https://github.com/cilium/ebpf/pull/2170) and not merged yet. Without it `Memory()` fails with `invalid argument`.
+
+  Until #2170 is merged, `go.mod` on this branch replaces cilium/ebpf with the fork that has both fixes. Once it's merged, drop the `replace` and use `main` or the next release.
 - `common/bpf_arena_common.h` and `common/bpf_experimental.h`, taken from `tools/testing/selftests/bpf/` of the kernel you build for. `bpf_experimental.h` includes `<bpf/...>` headers, so the libbpf headers must be installed (`libbpf-dev`).
 - `gen.go` passes `-mcpu=v3` to clang (bpf2go defaults to `v1`).
 
 ```bash
 cd forktree
-go get github.com/cilium/ebpf@main
 go mod tidy
 go generate ./...
 GOOS=linux GOARCH=amd64 go build -o forktree
@@ -79,7 +82,7 @@ nodes: 7  dropped: 0
 - **Every BPF program that touches arena pointers must reference the `arena` map itself**, otherwise the verifier says `addr_space_cast insn can only be used in a program that has an associated arena`. That's what `use_arena()` is for.
 - **On 6.12, arena pages can only be allocated from sleepable programs.** That's why the node pool is allocated once in `init` and the tracepoints only take nodes from it.
 - **BPF helpers can't write into arena memory**, so the process name is copied byte by byte (`copy_comm`).
-- **The arena is mmap-ed manually** (`openArena`) instead of `objs.Arena.Memory()`. With `map_extra` set, the kernel only accepts an mmap at exactly that address, and cilium/ebpf's `Memory()` maps at address 0, which fails with `invalid argument`.
+- **The arena must be mapped at exactly `map_extra`**: with `map_extra` set, the kernel rejects an mmap at any other address. cilium/ebpf v0.22.0 and `main` map at address 0 and fail with `invalid argument`. That's what cilium/ebpf#2170 fixes, and why this branch needs the fork for now.
 - bpf2go can't generate Go types for structs with pointer fields, so `pnode` is written by hand in `main.go` and must match the C struct (72 bytes, checked at startup).
 - Nodes are never freed. The pool is 4 MB, about 58,000 processes. After that new forks are counted in `dropped`.
 - Go reads while BPF writes, with no locking, so a node can occasionally be caught half-written. It's only displayed, so that's fine.
