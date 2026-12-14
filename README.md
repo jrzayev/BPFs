@@ -47,6 +47,7 @@ Most tools are small on purpose: a hook or two, a map, and some code to print th
 |------|--------------|------------|
 | [numafaults](numafaults) | Local vs remote NUMA faults and locality % per process | BCC |
 | [pftop](pftop) | Top processes by user-space page faults, with write faults counted separately | Go |
+| [oomsnoop](oomsnoop) | Every OOM kill live: victim, trigger, oom_score_adj and the reason (system or cgroup) | Go |
 
 ### TCP
 
@@ -139,6 +140,6 @@ Thanks to the [eunomia-bpf](https://github.com/eunomia-bpf/eunomia-bpf) project 
 
 ## Disclaimer
 
-All code in this repository was written by me for testing and educational purposes. Some of the tool descriptions, however, were written with the help of AI.
+All code in this repository was written by me for testing and educational purposes. The README files and the tool descriptions, however, were rewritten and corrected with the help of Claude AI.
 
 Some of the code was copied from the [bpf-developer-tutorial](https://github.com/eunomia-bpf/bpf-developer-tutorial) and then modified by me for learning and experimenting. The original code and project are credited above.
