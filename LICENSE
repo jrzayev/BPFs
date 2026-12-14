@@ -41,3 +41,7 @@ Notes on the BPF programs and third-party files
 - Some code was adapted from eunomia-bpf/bpf-developer-tutorial
   (https://github.com/eunomia-bpf/bpf-developer-tutorial), which is MIT
   licensed. Copyright for those parts stays with its authors.
+
+- common/bpf_arena_common.h and common/bpf_experimental.h come from the
+  Linux kernel BPF selftests (tools/testing/selftests/bpf) and keep their
+  own license, (GPL-2.0-only OR BSD-2-Clause) and GPL-2.0 respectively.

@@ -25,6 +25,7 @@ Most tools are small on purpose: a hook or two, a map, and some code to print th
 | [killsnoop](killsnoop) | Every `kill()`: sender, target, signal, result | Go |
 | [killwatch](killwatch) | Just counts `kill()` calls, a kprobe hello-world | Go |
 | [sensor](sensor) | Alerts on root activity or processes that spawn/delete/exec too much, tunable at runtime | Go |
+| [forktree](forktree) | Live process tree with history: short-lived processes, exit codes and run times, kept in a BPF arena | Go |
 
 ### Files and storage
 
@@ -117,7 +118,7 @@ sudo ./<tool-name>
 
 ## Repo layout
 
-- **`common/`**: shared headers (`vmlinux.h` and the libbpf helper headers) that the Go tools and `openlat-v2` include as `../common/...`. The `vmlinux.h` there was generated on x86_64. If you're on another arch or need newer kernel types, regenerate it with `make vmlinux`.
+- **`common/`**: shared headers (`vmlinux.h` and the libbpf helper headers) that the Go tools and `openlat-v2` include as `../common/...`. The `vmlinux.h` there was generated on x86_64. If you're on another arch or need newer kernel types, regenerate it with `make vmlinux`. It also holds `bpf_arena_common.h` and `bpf_experimental.h` from the kernel's BPF selftests, used by `forktree`.
 - **`Makefile`**: repo housekeeping. Run `make` to see the targets.
   - `make new TOOL=mytool` scaffolds a new Go tool: creates the folder with empty `mytool.c`, `gen.go` and `main.go`, runs `go mod init` and pulls in cilium/ebpf and bpf2go.
   - `make build TOOL=mytool` builds one tool. Go tools get `go mod tidy`, `go generate` and `go build`. Tools with their own Makefile get `make`. BCC tools have nothing to build.
