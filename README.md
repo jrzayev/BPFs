@@ -74,6 +74,7 @@ Most tools are small on purpose: a hook or two, a map, and some code to print th
 | [local-port-forward](local-port-forward) | Forwards one local TCP port to another without a proxy | Go |
 | [xdpmeter](xdpmeter) | Live packet/byte counters by protocol | Go |
 | [tcledger](tcledger) | RX/TX packets and bytes per remote IP, top 10 talkers | Go |
+| [tokenxdp](tokenxdp) | Loads an XDP counter from an unprivileged user namespace through a BPF token, with only the allowed map and program types | Go |
 
 ## Prerequisites
 
