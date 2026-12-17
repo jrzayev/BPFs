@@ -15,6 +15,7 @@ Most tools are small on purpose: a hook or two, a map, and some code to print th
 | [syscount](syscount) | Top syscalls per process, every few seconds | Go |
 | [ebpf-gostat](ebpf-gostat) | On-CPU / runnable / waiting time for every goroutine of a Go process | Go |
 | [dstate](dstate) | Task state summary (R/S/D/I) and the tasks stuck in D, via a BPF task iterator | Go |
+| [deferlat](deferlat) | Compares bpf_timer and bpf_wq callbacks: how late they run and in which process | Go |
 
 ### Processes and signals
 
