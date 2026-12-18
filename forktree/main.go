@@ -5,6 +5,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/binary"
 	"errors"
 	"flag"
 	"fmt"
@@ -43,32 +45,8 @@ type pnode struct {
 const pnodeSize = 72
 
 type arena struct {
-	b    []byte
+	mem  *ebpf.Memory
 	base uint64
-}
-
-func openArena(m *ebpf.Map, base uint64) (*arena, func(), error) {
-	size := uintptr(m.MaxEntries()) * uintptr(os.Getpagesize())
-
-	hint := *(*unsafe.Pointer)(unsafe.Pointer(&base))
-
-	p, err := unix.MmapPtr(
-		m.FD(), 0,
-		hint,
-		size,
-		unix.PROT_READ|unix.PROT_WRITE,
-		unix.MAP_SHARED,
-	)
-	if err != nil {
-		return nil, nil, fmt.Errorf("mmap arena at %#x: %w", base, err)
-	}
-	if uint64(uintptr(p)) != base {
-		unix.MunmapPtr(p, size)
-		return nil, nil, fmt.Errorf("arena mapped at %#x, want %#x", uintptr(p), base)
-	}
-
-	a := &arena{b: unsafe.Slice((*byte)(p), size), base: base}
-	return a, func() { unix.MunmapPtr(p, size) }, nil
 }
 
 func (a *arena) node(ptr uint64) (pnode, uint32, bool) {
@@ -76,11 +54,16 @@ func (a *arena) node(ptr uint64) (pnode, uint32, bool) {
 		return pnode{}, 0, false
 	}
 	off := uint32(ptr) - uint32(a.base)
-	if uint64(off)+pnodeSize > uint64(len(a.b)) {
+
+	buf := make([]byte, 72)
+	_, err := a.mem.ReadAt(buf, int64(off))
+	if err != nil {
 		return pnode{}, 0, false
 	}
 
-	return *(*pnode)(unsafe.Pointer(&a.b[off])), off, true
+	var n pnode
+	binary.Read(bytes.NewReader(buf), binary.LittleEndian, &n)
+	return n, off, true
 }
 
 type treeNode struct {
@@ -286,11 +269,11 @@ func main() {
 	}
 	defer objs.Close()
 
-	a, unmap, err := openArena(objs.Arena, base)
+	mem, err := objs.Arena.Memory()
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("Arena.Memory(): ", err)
 	}
-	defer unmap()
+	a := &arena{mem: mem, base: base}
 
 	ret, err := objs.Init.Run(&ebpf.RunOptions{})
 	if err != nil {
